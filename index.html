@@ -296,13 +296,35 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 .brandover{z-index:2}.dots{z-index:2}
 .subnav{overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}
 .subnav button{font-size:15px;padding:0 10px;flex:1 0 auto;white-space:nowrap}
-.ovp{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}.ovp::-webkit-scrollbar{display:none}
-.ovp button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
-.ovp button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ovh{font-size:17px;margin:20px 0 2px}
 .ovbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .ovbig div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
 .ovbig span{display:block;font-size:13px;color:var(--mut)}.ovbig b{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif;margin-top:2px;overflow-wrap:anywhere}.ovbig small{display:block;font-size:12px;color:var(--mut)}
 .ovt td small{display:block;font-size:12px;color:var(--mut);font-weight:400}.ovt tr.on td{background:var(--mist)}
+.ovt{table-layout:fixed}.ovt th:first-child,.ovt td:first-child{width:36%;white-space:normal}.ovt td,.ovt th{padding:9px 3px;font-size:14px}.ovt tr[data-a]{cursor:pointer}
+.ovbig b{white-space:nowrap;letter-spacing:-.01em}
+.ovsel{display:flex;align-items:center;gap:8px;margin-top:12px}.ovsel select{flex:1;min-height:44px;font-weight:600;text-align:center}
+.ovsec{margin-top:6px}.ovsec .row{padding:10px 0}.ovsec .row .v{font-weight:600;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.cdc{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:4px;color:var(--ink)}
+.cdc.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}
+.cdc .cdt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cdc .cdt b{font-size:17px}
+.cdc small{display:block;color:var(--mut);font-size:13.5px;margin-top:8px}.cdc small.when{margin-top:4px}
+.lab2{display:block;font-size:13px;color:var(--mut);margin-top:10px;font-weight:600}
+.lab3{font-size:13px;color:var(--mut);font-weight:600;margin:12px 0 0}
+.cd{display:flex;gap:8px;margin-top:6px;direction:ltr}
+.cd span{flex:1;background:var(--mist);border-radius:12px;padding:8px 4px 6px;text-align:center}
+.cd b{display:block;font:700 clamp(26px,8vw,36px)/1.05 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.cd i{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:2px}
+.cdc .bar{display:block;height:8px;border-radius:4px;background:var(--mist);margin-top:10px;overflow:hidden;position:relative}
+.cdc .bar b{position:absolute;inset:0 auto 0 0;background:var(--g);border-radius:4px}
+.cdnone{margin:0 0 4px}
+.inx{font-size:13px;color:var(--mut);white-space:nowrap}
+.gigs{display:flex;flex-wrap:wrap;gap:8px}.gigs .btn{display:inline-flex;align-items:center;gap:8px}
+.live{width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}
+.band .split{font-size:15px;opacity:1}.band .split .off{opacity:.8}
+.tabs button{position:relative}.tabs button.nd::after{content:"";position:absolute;top:7px;inset-inline-start:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#e5484d;border:2px solid var(--bg)}
 .wkrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
 .wkrow .bars{display:grid;gap:3px}.wkrow i,.lg{display:block;height:8px;border-radius:4px;min-width:2px}
 .wkrow i.in,.lg.in{background:var(--g)}.wkrow i.out,.lg.out{background:#e0795a}
@@ -349,7 +371,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.6';
+const APP_VER='3.7';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -442,15 +464,20 @@ function winItems(w,r){
  for(const s of S.shifts){let h=0;for(const g of segs(s))if(g.d>=w.from&&g.d<=w.to&&inSes(g.d,r))h+=g.m/60;if(h>0)out.push({s,h,c:counts(s)})}
  return out.sort((a,b)=>byTime(a.s,b.s));
 }
-function dayBreak(d){const o={payroll:0,contract:0,cash:0,v:0};for(const s of S.shifts)if(s.date===d){const j=jobOf(s.job);if(!j)continue;o[j.pay||'payroll']+=hrs(s);o.v+=pay(s)}return o}
+function cashPart(s){const j=jobOf(s.job);if(!j||j.gig||j.pay==='cash')return 0;const c=+s.cashH||0,h=hrs(s);return c>0&&h>0?Math.min(1,c/h):0}
+function dayBreak(d){const o={payroll:0,contract:0,cash:0,v:0};for(const s of S.shifts)if(s.date===d){const j=jobOf(s.job);if(!j)continue;const h=hrs(s),f=cashPart(s);o[j.pay||'payroll']+=h*(1-f);o.cash+=h*f;o.v+=pay(s)}return o}
+function winBreak(w,r){const o={payroll:0,contract:0,cash:0,off:0};for(const x of winItems(w,r)){const j=jobOf(x.s.job);if(!j)continue;if(!x.c){o.off+=x.h;continue}const f=cashPart(x.s);o[j.pay||'payroll']+=x.h*(1-f);o.cash+=x.h*f}return o}
 function paidMap(){const m={};for(const p of S.pays)for(const id of p.shifts||[])m[id]=p.id;return m}
 function payDiff(p){const exp=(p.shifts||[]).map(id=>S.shifts.find(s=>s.id===id)).filter(Boolean).reduce((a,s)=>a+pay(s),0);return{exp:r2(exp),diff:r2((+p.amount||0)-exp)}}
 function money(a,b){
- const pm=paidMap(),o={pr:{h:0,v:0},ct:{h:0,v:0},cs:{h:0,v:0},due:0,rec:0,short:0};
- for(const s of S.shifts){if(s.date<a||s.date>b)continue;const j=jobOf(s.job);if(!j)continue;const k=j.pay==='cash'?'cs':j.pay==='contract'?'ct':'pr',v=pay(s);o[k].h+=hrs(s);o[k].v+=v;if(!pm[s.id])o.due+=v}
+ const pm=paidMap(),o={pr:{h:0,v:0},ct:{h:0,v:0},cs:{h:0,v:0},csx:{h:0,v:0},due:0,rec:0,short:0};
+ for(const s of S.shifts){if(s.date<a||s.date>b)continue;const j=jobOf(s.job);if(!j)continue;const k=j.pay==='cash'?'cs':j.pay==='contract'?'ct':'pr',v=pay(s),h=hrs(s),f=cashPart(s);o[k].h+=h*(1-f);o[k].v+=v*(1-f);o.cs.h+=h*f;o.cs.v+=v*f;o.csx.h+=h*f;o.csx.v+=v*f;if(!pm[s.id])o.due+=v}
  for(const p of S.pays)if(p.date>=a&&p.date<=b){o.rec+=+p.amount||0;const d=payDiff(p).diff;if(d<0)o.short-=d}
  return o;
 }
+function jobBreak(a,b){const m={};const put=(j,k,h,v)=>{const key=j.id+'|'+k,x=m[key]||(m[key]={j,k,h:0,v:0,n:0});x.h+=h;x.v+=v;x.n++};
+ for(const s of S.shifts){if(s.date<a||s.date>b)continue;const j=jobOf(s.job);if(!j)continue;const h=hrs(s),v=pay(s),f=cashPart(s);if(f<1)put(j,j.pay||'payroll',h*(1-f),v*(1-f));if(f>0)put(j,'cash',h*f,v*f)}
+ return Object.values(m).sort((x,y)=>y.v-x.v||y.h-x.h)}
 function earnSum(a,b){let v=0;for(const s of S.shifts)if(s.date>=a&&s.date<=b)v+=pay(s);return v}
 function exSum(a,b){const o={out:0,inc:0,goal:0,cat:{}};for(const e of S.exps){if(e.date<a||e.date>b)continue;const v=+e.amt||0;if(e.type==='in'){o.inc+=v;continue}if(e.cat==='tuition'){o.goal+=v;continue}o.out+=v;o.cat[e.cat]=(o.cat[e.cat]||0)+v}return o}
 const perWeek=r=>{const a=+r.amt||0;return r.per==='m'?a*12/52:r.per==='f'?a/2:a};
@@ -607,7 +634,8 @@ reached:'Goal reached',mark_done:'Mark as done',past_goals:'Past goals',use_goal
 history:'History and deleted items',hist_p:'Nothing is ever lost. Deleted items stay here and can be restored, and every change is kept.',
 deleted_items:'Deleted items',no_deleted:'No deleted items.',activity:'Recent activity',no_activity:'No activity yet.',
 ev_add:'Added',ev_edit:'Edited',ev_del:'Deleted',k_shift:'Shift',k_pay:'Payment',k_job:'Job',k_class:'Class',k_exp:'Money entry',k_goal:'Goal',
-version:'Version {0}',whats_new:'New: a money overview for this week, last week and each month, mobile numbers checked for your study country, and a tidier holidays section.',
+version:'Version {0}',whats_new:'New: live countdowns for your running and next shift, an online timer for delivery and ride apps, cash hours inside a shift, any week or month in Money, and a stronger alarm sound.',
+run_t:'Running shift',run_none:'No shift running right now.',time_left:'Time left',ends_at:'ends {0}',so_far:'earned so far {0}',up_t:'Upcoming shift',up_none:'No shifts in the next 7 days. Add your shifts for the week and the next one shows here.',starts_in:'Starts in',later_t:'After that',in_x:'in {0}',dur_dh:'{0} d {1} h',dur_hm:'{0} h {1} min',dur_m:'{0} min',cd_h:'hours',cd_m:'min',cd_s:'sec',gig_t:'Delivery & rideshare',gig_p:'Going online on a delivery or ride app? Start the timer when you go online and stop it when you finish. The time is added to your {0} hours.',gig_on:'Online · {0}',gig_for:'Online for',gig_since:'Since {0}',gig_counts:'counts as {0} work',gig_start:'Go online · {0}',gig_stop:'Go offline',gig_other:'+ Another app',gig_pick:'Which app?',gig_own:'Other app',gig_done_t:'You are offline',gig_done_p:'Online for {0} on {1}.',gig_earn:'How much did you earn? ({0})',gig_earn_p:'This is added to your earnings.',gig_later:'Add earnings later',gig_keep:'Stay online',gig_amt_req:'Enter how much you earned, or tap “Add earnings later”.',gig_short:'Online for less than a minute, so nothing was saved.',gig_long:'The timer ran for more than 12 hours. Check the start and end times.',gig_saved:'Saved: {0} added to your hours.',split_chk:'Part of this shift was paid in cash',split_h:'Hours paid in cash',split_err:'Cash hours can’t be more than the shift ({0}).',split_note:'Cash hours still count in the limit meter: visa rules count every hour you work, however you are paid.',split_chip:'cash {0}',cash_split_in:'{0} of it is part of a shift and counts in the meter',cash_vis:'Visa rules count every hour you work, cash hours too.',ov_from:'Where it came from',ov_to:'Where it went',ov_none_in:'No earnings in this period.',ov_none_out:'No spending in this period.',ov_tap:'Tap a week or month row to see it in full above.',ov_pick_l:'Choose a week or month',
 c_AU_std:'Student: Bachelor, Masters (coursework), Diploma, VET or English',c_AU_res:'Student: Masters by research or PhD',c_AU_dep:'Family member of a student (not Masters or PhD)',c_AU_depm:'Family member of a Masters or PhD student',c_AU_tr:'Graduate visa 485 (TR)',c_AU_pr:'PR or citizen',c_AU_whv:'Working holiday (417 or 462)',
 c_UK_deg:'Student: degree level (Bachelor, Masters, PhD)',c_UK_below:'Student: below degree level (foundation, pre-sessional)',c_UK_grad:'Graduate route',c_UK_ilr:'ILR or citizen',
 c_CA_sp:'Study permit (off-campus work)',c_CA_pgwp:'Post-graduation work permit',c_CA_pr:'PR or citizen',
@@ -851,7 +879,7 @@ function render(){
  const fabLab=!ob?'':(tab==='home'||tab==='shifts')?t('add_shift'):'';
  $('fab').hidden=!fabLab;$('fab').textContent='+ '+fabLab;
  if(!ob){app.innerHTML=vWelcome();carStart();hdrBrand();return}
- app.innerHTML=({home:vHome,shifts:vShifts,money:vMoney,limit:vLimit,setup:vSetup})[tab]();hdrBrand();
+ app.innerHTML=({home:vHome,shifts:vShifts,money:vMoney,limit:vLimit,setup:vSetup})[tab]();hdrBrand();tick(true);navDots();
 }
 function hdrBrand(){const b=$('brand'),bo=document.querySelector('.brandover');if(!bo){b.classList.remove('off');return}const top=b.closest('.top'),hh=top?top.getBoundingClientRect().bottom:60;b.classList.toggle('off',bo.getBoundingClientRect().bottom>hh+2)}
 window.addEventListener('scroll',hdrBrand,{passive:true});window.addEventListener('resize',hdrBrand);
@@ -962,11 +990,28 @@ function installBox(){if(!window.SM_WEB||isStandalone()||S.cfg.instHide)return''
  return`<div class="inst"><div class="grow"><b>${t('inst_t')}</b><span>${ios?t('inst_p').replace('{i}',SHARE_I):t('inst_p2')}</span></div><div class="acts" style="margin:0">${!ios&&instEvt?`<button class="btn sm p" type="button" data-a="install">${t('inst_btn')}</button>`:''}<button class="btn sm" type="button" data-a="instHide">${t('inst_x')}</button></div></div>`}
 
 /* ---------- alarms that ring inside the app ---------- */
-let actx=null,ringT=null,snoozes=[];
-function audioUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C()}if(actx.state==='suspended')actx.resume()}catch(e){}}
-function chime(){if(!actx)return;try{const t0=actx.currentTime;[[880,0],[1175,.16],[1568,.32],[1175,.62],[1568,.78]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.6,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.42);o.connect(g);g.connect(actx.destination);o.start(t0+d);o.stop(t0+d+.45)})}catch(e){}}
-function ringStart(){ringStop();audioUnlock();let n=0;chime();try{navigator.vibrate&&navigator.vibrate([500,250,500])}catch(e){}ringT=setInterval(()=>{if(++n>30){ringStop();return}chime();try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}},2000)}
-function ringStop(){if(ringT){clearInterval(ringT);ringT=null}}
+/* The chime is a real sound file played by an <audio> element. Phones treat it as media,
+   so it still rings when the iPhone is on silent; the older Web Audio beep is only a fallback. */
+let actx=null,ringT=null,ringEnd=null,ringEl=null,ringOk=false,ringing=false,snoozes=[];
+const CHIME=[[880,0],[1175,.16],[1568,.32],[1175,.62],[1568,.78]];
+function chimeURI(){const sr=22050,n=Math.floor(sr*1.9),buf=new ArrayBuffer(44+n*2),v=new DataView(buf),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const x=i/sr;let y=0;for(const[f,d]of CHIME){const u=x-d;if(u>=0&&u<.7)y+=(Math.sin(2*Math.PI*f*u)+.25*Math.sin(4*Math.PI*f*u))*Math.min(1,u/.008)*Math.exp(-u*6)}v.setInt16(44+i*2,Math.round(Math.tanh(y*1.1)*.92*32767),true)}
+ const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return'data:audio/wav;base64,'+btoa(s)}
+function ringPrep(){if(ringEl)return ringEl;try{const a=new Audio();a.preload='auto';a.loop=true;a.setAttribute('playsinline','');a.src=chimeURI();ringEl=a}catch(e){ringEl=null}return ringEl}
+function audioUnlock(){
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ const el=ringPrep();
+ if(el&&!ringOk&&!ringing){el.muted=true;try{const p=el.play();if(p&&p.then)p.then(()=>{ringOk=true;if(!ringing){el.pause();try{el.currentTime=0}catch(e){}}el.muted=false}).catch(()=>{el.muted=false})}catch(e){el.muted=false}}
+ try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}
+}
+function chime(){if(!actx)return;try{const t0=actx.currentTime;CHIME.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.6,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.42);o.connect(g);g.connect(actx.destination);o.start(t0+d);o.stop(t0+d+.45)})}catch(e){}}
+function beepLoop(){if(ringT)return;let n=0;chime();ringT=setInterval(()=>{if(++n>30||!ringing){ringStop();return}chime()},2000)}
+function ringStart(){ringStop();ringing=true;audioUnlock();const el=ringPrep();
+ if(el){el.muted=false;try{el.currentTime=0}catch(e){}try{const p=el.play();if(p&&p.catch)p.catch(()=>{if(ringing)beepLoop()})}catch(e){beepLoop()}}else beepLoop();
+ try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch(e){}
+ ringEnd=setTimeout(ringStop,60000)}
+function ringStop(){ringing=false;if(ringEl){try{ringEl.pause();ringEl.currentTime=0}catch(e){}}if(ringT){clearInterval(ringT);ringT=null}if(ringEnd){clearTimeout(ringEnd);ringEnd=null}}
 const atMs=(d,hm)=>{const a=d.split('-').map(Number),b=hm.split(':').map(Number);return new Date(a[0],a[1]-1,a[2],b[0],b[1]).getTime()};
 function alarmList(){const td=today(),lead=+S.cfg.lead||60,out=[];
  for(const s of S.shifts){if(!s.start||s.date<add(td,-1)||s.date>add(td,1))continue;const j=jobOf(s.job)||{name:'?'};out.push({at:atMs(s.date,s.start)-lead*6e4,key:'s|'+s.id+'|'+s.date+s.start+'|'+lead,text:t('al_shift_txt',j.name,fT(s.start)),sub:remWhen(s.date,td)})}
@@ -982,6 +1027,16 @@ function checkAlarms(){
  ask({icon:'⏰',title:t('alarm_now'),lines:all.map(a=>a.sub?a.sub+': '+a.text:a.text),btns:[{v:'stop',t:t('stop'),c:'p'},{v:'snooze',t:t('snooze')}]}).then(v=>{ringStop();if(v==='snooze')for(const a of all)snoozes.push({at:Date.now()+10*6e4,text:a.text,sub:a.sub})});
 }
 
+/* ---------- things that need a look (shown in their own tab, with a dot on the tab) ---------- */
+function backupDue(){const c=S.cfg;return!DB&&S.shifts.length>3&&!c.ex&&Math.floor((Date.now()-(c.bk||0))/864e5)>14}
+function holDue(){const c=S.cfg;return c.holSeen!==holKey()&&!!((c.country==='AU'&&!c.region)||holNew().length)}
+function moneyAlerts(){const td=today(),pm=paidMap(),al=[];
+ const shortP=S.pays.filter(p=>payDiff(p).diff<-0.004);if(shortP.length)al.push(['money:earn',t('al_short',shortP.length,fM(shortP.reduce((a,p)=>a-payDiff(p).diff,0)))]);
+ const old=S.shifts.filter(s=>!pm[s.id]&&s.date<add(td,-21)).length;if(old)al.push(['money:earn',t('al_old',old)]);return al}
+const alertBtns=al=>al.map(a=>`<button class="alert" type="button" data-a="go" data-v="${a[0]}">${esc(a[1])}</button>`).join('');
+function navDots(){if(!S.cfg.ob)return;const m=moneyAlerts().length>0||dupGroups().length>0,st=backupDue()||holDue();
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('nd',(b.dataset.tab==='money'&&m)||(b.dataset.tab==='setup'&&st)))}
+
 /* ---------- home ---------- */
 const activeGoal=()=>S.goals.find(g=>g.id===S.cfg.goal&&!g.done)||null;
 function vHome(){
@@ -994,46 +1049,92 @@ function vHome(){
   let line=over?t('over_by',fU(st.h-st.lim,u)):st.t==='days'?t('left_yr',fN(st.left)):(st.left>0?t('left_wk',fH(st.left)):t('left_none'));
   if(notStarted)line=t('before_start');else if(st.ses===false&&!over)line=t('break_now');
   const lab=(st.t==='days'?t('this_yr'):st.t==='week'?t('this_wk_l')+' · '+fR(st.from,st.to):fR(st.from,st.to))+' · '+esc(counted());
+  const bk=st.t==='days'?null:winBreak({from:st.from,to:st.to},r),bkp=bk?[['payroll',bk.payroll],['contract',bk.contract],['cash',bk.cash]].filter(x=>x[1]>0.004):[];
+  const split=bk&&(bkp.length>1||bk.cash>0.004||bk.off>0.004)?`<p class="sub split">${bkp.map(([k,h])=>esc(plab(k))+' <b>'+fH(h)+'</b>').join(' · ')}${bk.off>0.004?` <span class="off">· ${t('not_counted')} ${fH(bk.off)}</span>`:''}</p>`:'';
   band=`<section class="band ${cls}"><div class="wrap"><span class="lab">${lab}</span>
   <p class="big">${fN(st.h)}<small> / ${fU(st.lim,u)}</small></p>
   <div class="meter" role="img" aria-label="${fN(st.h)} / ${fN(st.lim)}"><b style="width:${fill.toFixed(1)}%"></b><i style="left:calc(${(st.lim/sc*100).toFixed(1)}% - 3px)"></i></div>
-  <p class="line">${line}</p>${st.t==='fortnight'?`<p class="sub">${t('worst_fn')}</p>`:''}</div></section>`;
+  <p class="line">${line}</p>${split}${st.t==='fortnight'?`<p class="sub">${t('worst_fn')}</p>`:''}</div></section>`;
  }
- const gigs=S.jobs.filter(j=>j.gig),run=c.run&&jobOf(c.run.job);
- let timer='';
- if(run){const d=new Date(c.run.t);timer=`<p class="note" id="runL">${esc(t('running',run.name,fT(pad(d.getHours())+':'+pad(d.getMinutes()))))}</p><div class="acts" style="margin-top:0"><button class="btn p" type="button" data-a="stopRun">${esc(t('stop_timer',run.name))}</button></div>`}
- else if(gigs.length)timer=`<div class="acts">${gigs.map(j=>`<button class="btn" type="button" data-a="startRun" data-id="${esc(j.id)}"><span class="dot" style="display:inline-block;background:${jc(j)};margin-inline-end:8px"></span>${esc(t('start_timer',j.name))}</button>`).join('')}</div>`;
- const M=mon(td),E=add(M,6),pm=paidMap();
- const wkS=S.shifts.filter(s=>s.date>=M&&s.date<=E).sort(byTime);
- const al=[];
- const shortP=S.pays.filter(p=>payDiff(p).diff<-0.004);
- if(shortP.length)al.push(['money:earn',t('al_short',shortP.length,fM(shortP.reduce((a,p)=>a-payDiff(p).diff,0)))]);
- const ws=wins(m,r,td).filter(w=>w.from<=td).slice(-12),ov=ws.filter(w=>w.h>w.lim+1e-9).length;
- if(ov)al.push(['limit',t('al_over',ov,ws.length)]);
- const old=S.shifts.filter(s=>!pm[s.id]&&s.date<add(td,-21)).length;
- if(old)al.push(['money:earn',t('al_old',old)]);
- const bkDays=Math.floor((Date.now()-(c.bk||0))/864e5);
- if(!DB&&S.shifts.length>3&&!c.ex&&bkDays>14)al.push(['setup',t('al_backup',c.bk?bkDays:'14+')]);
- if(dupGroups().length)al.push(['@dup',t('al_dup')]);
- const hk=holKey();if(c.holSeen!==hk&&((c.country==='AU'&&!c.region)||holNew().length))al.push(['@hol',t('al_hol',regName())]);
  if(!limAsked){limAsked=true;setTimeout(homePopups,350)}
- const rem=reminders(td,7,nowMin());
+ const M=mon(td),E=add(M,6);
+ const rem=reminders(td,7,nowMin()).filter(x=>x.k!=='shift');
  const g=activeGoal();let gc='';
  if(g){const x=goalCalc(g,td);gc=`<button class="gcard" type="button" data-a="go" data-v="money:goal"><span class="lab">${esc(g.name)}</span><div class="bar"><b style="width:${(x.pct*100).toFixed(1)}%"></b></div><b>${fM0(x.prog)}</b> / ${fM0(x.target)} · ${x.need<=0?t('reached'):t('days_left',x.days)}${x.need>0&&x.days>0?' · '+t('fig_day')+' <b>'+fM0(x.perDay)+'</b>':''}</button>`}
- const ex=exSum(M,E),inc=earnSum(M,E)+ex.inc,out=ex.out+ex.goal,lf=inc-out;
+ const ex=exSum(M,E),inc=earnSum(M,E)+ex.inc,out=ex.out+ex.goal,lf=inc-out,wkH=S.shifts.filter(s=>s.date>=M&&s.date<=E).reduce((a,s)=>a+hrs(s),0);
  return greetRow()+band+`<div class="wrap">
  ${c.ex?`<div class="exbar"><span>${t('ex_note')}</span><button class="btn sm" type="button" data-a="clearEx">${t('clear_ex')}</button></div>`:''}
- ${gc}${timer}
- ${al.length?`<h2>${t('alerts')}</h2>`+al.map(a=>`<button class="alert" type="button" data-a="go" data-v="${a[0]}">${esc(a[1])}</button>`).join(''):''}
+ ${runBlock()}${upBlock()}${gigBlock()}${gc}
  ${rem.length?`<div class="sec-h"><h2>${t('coming')}</h2><button class="link" type="button" data-a="go" data-v="setup">${t('alarm_short')}</button></div>`+rem.slice(0,8).map(x=>remRow(x,td)).join(''):''}
  <div class="sec-h"><h2>${t('this_week')} · ${fR(M,E)}</h2><button class="link" type="button" data-a="go" data-v="shifts">${t('shifts')} →</button></div>
- ${wkS.length?wkS.map(s=>shiftBtn(s,pm,true)).join(''):`<p class="mut">${t('no_shifts_wk')}</p>`}
- <div class="figs" style="margin-top:18px"><div><b>${fM(inc)}</b><span>${t('income')}</span></div><div><b>${fM(out)}</b><span>${t('spent')}</span></div><div><b class="${lf<0?'neg':''}">${fM(lf)}</b><span>${t('left')}</span></div></div>
+ <div class="figs"><div><b>${fH(wkH)}</b><span>${t('total')}</span></div><div><b>${fM(inc)}</b><span>${t('income')}</span></div><div><b class="${lf<0?'neg':''}">${fM(lf)}</b><span>${t('left')}</span></div></div>
  </div>`;
 }
+/* live shift times: start and end as real clock times (ms) */
+function shiftMs(s){if(!s||!s.date||!s.start||!s.end||s.start===s.end)return null;const[x,y]=span(s),a=atMs(s.date,s.start);return{s,a,b:a+(y-x)*6e4}}
+function liveShifts(){const td=today(),out=[];for(const s of S.shifts){if(!s.date||s.date<add(td,-1)||s.date>add(td,8))continue;const x=shiftMs(s);if(x)out.push(x)}return out.sort((p,q)=>p.a-q.a)}
+const cdBox=(ms,up)=>`<div class="cd" data-to="${ms}"${up?' data-up="1"':''} role="timer"><span><b>00</b><i>${t('cd_h')}</i></span><span><b>00</b><i>${t('cd_m')}</i></span><span><b>00</b><i>${t('cd_s')}</i></span></div>`;
+function fDur(ms){const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?t('dur_dh',d,h):h?t('dur_hm',h,mm):t('dur_m',mm)}
+const shiftWhen=(s,td)=>remWhen(s.date,td)+' · '+fT(s.start)+'–'+fT(s.end);
+function runBlock(){
+ const now=Date.now(),td=today(),run=liveShifts().filter(x=>x.a<=now&&now<x.b);
+ let h=`<div class="sec-h"><h2>${t('run_t')}</h2></div>`;
+ if(!run.length)return h+`<p class="mut cdnone">${t('run_none')}</p>`;
+ return h+run.map(x=>{const j=jobOf(x.s.job)||{name:'?'},v=j.gig?0:pay(x.s),f=cashPart(x.s);
+  return`<button class="cdc on" type="button" data-a="editShift" data-id="${esc(x.s.id)}"><span class="cdt"><span class="dot" style="background:${jc(j)}"></span><b>${esc(j.name)}</b> <span class="chip">${esc(plab(j.pay||'payroll'))}</span>${f?` <span class="chip u">${esc(t('split_chip',fH(+x.s.cashH)))}</span>`:''}</span>
+  <span class="lab2">${t('time_left')}</span>${cdBox(x.b)}
+  <span class="bar"><b data-pg="${x.a}|${x.b}" style="width:${Math.min(100,(now-x.a)/(x.b-x.a)*100).toFixed(1)}%"></b></span>
+  <small>${esc(fT(x.s.start)+'–'+fT(x.s.end))} · ${esc(t('ends_at',fT(x.s.end)))}${v?` · <span data-sofar="${v}" data-ab="${x.a}|${x.b}">${esc(t('so_far',fM(v*Math.min(1,(now-x.a)/(x.b-x.a)))))}</span>`:''}</small></button>`}).join('');
+}
+function upBlock(){
+ const now=Date.now(),td=today(),up=liveShifts().filter(x=>x.a>now&&x.a<=now+7*864e5);
+ let h=`<div class="sec-h"><h2>${t('up_t')}</h2></div>`;
+ if(!up.length)return h+`<p class="mut cdnone">${t('up_none')}</p>`;
+ const x=up[0],j=jobOf(x.s.job)||{name:'?'};
+ h+=`<button class="cdc" type="button" data-a="editShift" data-id="${esc(x.s.id)}"><span class="cdt"><span class="dot" style="background:${jc(j)}"></span><b>${esc(j.name)}</b> <span class="chip">${esc(plab(j.pay||'payroll'))}</span></span>
+ <small class="when">${esc(shiftWhen(x.s,td))} · ${fH(hrs(x.s))}</small><span class="lab2">${t('starts_in')}</span>${cdBox(x.a)}</button>`;
+ const more=up.slice(1,6);
+ if(more.length)h+=`<p class="lab3">${t('later_t')}</p>`+more.map(y=>{const k=jobOf(y.s.job)||{name:'?'};return`<button class="row rem" type="button" data-a="editShift" data-id="${esc(y.s.id)}"><span class="dot" style="background:${jc(k)}"></span><span class="grow"><b>${esc(k.name)}</b><small>${esc(shiftWhen(y.s,td))}</small></span><span class="inx">${esc(t('in_x',fDur(y.a-now)))}</span></button>`}).join('');
+ return h;
+}
+/* delivery and rideshare: an online timer that becomes a shift for a gig job (counted with ABN / contract work) */
+const GIG_APPS={AU:['Uber Eats','DoorDash','Uber','Menulog','DiDi'],UK:['Uber Eats','Deliveroo','Just Eat','Uber'],CA:['Uber Eats','DoorDash','SkipTheDishes','Uber'],NZ:['Uber Eats','DoorDash','Uber','DiDi'],IE:['Deliveroo','Just Eat','Uber Eats'],DE:['Wolt','Lieferando','Uber Eats','Uber'],OT:['Uber Eats','Uber','DoorDash']};
+const gigApps=()=>GIG_APPS[S.cfg.country]||GIG_APPS.OT;
+const gigShown=()=>S.cfg.country!=='US'||S.jobs.some(j=>j.gig);
+function gigBlock(){
+ const c=S.cfg,run=c.run&&jobOf(c.run.job);
+ if(!run&&!gigShown())return'';
+ let h=`<div class="sec-h"><h2>${t('gig_t')}</h2>${run?'':`<button class="link" type="button" data-a="gigAdd">${t('gig_other')}</button>`}</div>`;
+ if(run){const d=new Date(c.run.t);return h+`<div class="cdc gig on"><span class="cdt"><span class="live"></span><b>${esc(t('gig_on',run.name))}</b></span><span class="lab2">${t('gig_for')}</span>${cdBox(c.run.t,true)}<small>${esc(t('gig_since',fT(pad(d.getHours())+':'+pad(d.getMinutes()))))} · ${esc(t('gig_counts',plab('contract')))}</small><div class="acts"><button class="btn p" type="button" data-a="stopRun">${t('gig_stop')}</button></div></div>`}
+ const gigs=S.jobs.filter(j=>j.gig);
+ h+=`<p class="note" style="margin-top:0">${esc(t('gig_p',plab('contract')))}</p><div class="gigs">`;
+ h+=gigs.length?gigs.map(j=>`<button class="btn" type="button" data-a="startRun" data-id="${esc(j.id)}"><span class="dot" style="background:${jc(j)}"></span>${esc(t('gig_start',j.name))}</button>`).join(''):gigApps().slice(0,4).map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(t('gig_start',n))}</button>`).join('');
+ return h+'</div>';
+}
+function gigMake(name){name=String(name||'').trim().slice(0,40);if(!name)return null;const ex=S.jobs.find(j=>j.gig&&j.name.toLowerCase()===name.toLowerCase());if(ex)return ex;const j={id:uid('j'),name,pay:'contract',gig:true,campus:false,rates:{base:'',sat:'',sun:'',ph:''},split:'start',color:S.jobs.length%JC.length,cycle:'w',anchor:mon(today())};put('job',j);return j}
+function gigPickSheet(){const have=new Set(S.jobs.filter(j=>j.gig).map(j=>j.name.toLowerCase()));
+ openSheet(`<h2>${t('gig_pick')}</h2><div class="gigs">${gigApps().filter(n=>!have.has(n.toLowerCase())).map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+ <div class="addrow" style="margin-top:12px"><label class="f"><span>${t('gig_own')}</span><input type="text" id="gig_name" maxlength="40"></label><button class="btn" type="button" data-a="gigNewOwn" style="margin-bottom:14px">${t('add')}</button></div>
+ <div class="acts"><button class="btn" type="button" data-a="close">${t('cancel')}</button></div>`)}
+function gigStopSheet(){const r=S.cfg.run;if(!r)return;const j=jobOf(r.job)||{name:'?'},a=new Date(r.t),z=new Date();
+ const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+ openSheet(`<h2>${t('gig_done_t')}</h2><p class="note" style="margin-top:-6px" id="gs_sum">${esc(t('gig_done_p',fDur(z-a),j.name))}</p><form id="fGig" novalidate>
+ <div class="two"><label class="f"><span>${t('start')}</span><input type="time" id="gs_start" value="${hm(a)}"></label><label class="f"><span>${t('end')}</span><input type="time" id="gs_end" value="${hm(z)}"></label></div>
+ <label class="f"><span>${esc(t('gig_earn',country().cur))}</span><input type="number" inputmode="decimal" step="0.01" min="0" id="gs_amt" placeholder="0.00"></label>
+ <p class="note" style="margin-top:-6px">${t('gig_earn_p')}</p>${z-a>12*36e5?`<p class="warn">${t('gig_long')}</p>`:''}<div id="gs_pv"></div><p class="err" id="gs_err"></p>
+ <div class="acts"><button class="btn p" type="submit">${t('save')}</button><button class="btn" type="button" data-a="gigLater">${t('gig_later')}</button><button class="btn" type="button" data-a="close">${t('gig_keep')}</button></div></form>`,gigPreview);
+ setTimeout(()=>{const el=$('gs_amt');if(el)el.focus({preventScroll:true})},60)}
+function gigShift(){const r=S.cfg.run;if(!r)return null;const a=new Date(r.t),d=ymd(a),st=$('gs_start').value,en=$('gs_end').value,amt=$('gs_amt').value;
+ return{id:uid('s'),job:r.job,date:d,start:st,end:en,ph:(S.cfg.hol||[]).includes(d),brk:0,amt:amt===''?null:Math.max(0,+amt),note:'',gig:1}}
+function gigPreview(){const s=gigShift(),el=$('gs_pv');if(!s||!el)return;if(!s.start||!s.end||s.start===s.end){el.innerHTML='';return}
+ const bad=impact(s,null,rule());el.innerHTML=`<p class="pvm"><b>${fH(hrs(s))}</b>${s.amt!=null?' · <b>'+fM(s.amt)+'</b>':''} · <span class="chip">${esc(plab('contract'))}</span></p>`+(bad?`<p class="warn">${esc(t('warn_lim',fU(bad.h,bad.u),bad.u==='d'?String(pd(bad.from).getFullYear()):fR(bad.from,bad.to),fU(bad.lim,bad.u)))}</p>`:'')}
+function gigFinish(later){const s=gigShift();if(!s)return;const err=$('gs_err');
+ if(!s.start||!s.end||s.start===s.end){S.cfg.run=null;putCfg();closeSheet();render();toast(t('gig_short'));return}
+ if(!later&&s.amt==null){err.textContent=t('gig_amt_req');$('gs_amt').focus();return}
+ if(later)s.amt=null;delete s.gig;put('shift',s);S.cfg.run=null;putCfg();closeSheet();render();toast(t('gig_saved',fH(hrs(s))))}
 function shiftBtn(s,pm,showDay){
  const j=jobOf(s.job)||{name:'?'},h=hrs(s),v=pay(s),p=pm[s.id];
- return`<button class="sh" type="button" data-a="editShift" data-id="${esc(s.id)}"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b> <span class="chip">${esc(plab(j.pay||'payroll'))}</span>${s.ovOk||overlaps(s,s.id).length?` <span class="chip u">${t('ov_chip')}</span>`:''}<small>${showDay?fD(s.date)+' · ':''}${fT(s.start)}–${fT(s.end)} · ${fH(h)}</small></span><span class="amt">${j.gig&&(s.amt==null||s.amt==='')?'—':fM(v)}<br><span class="chip${p?'':' u'}">${t(p?'paid':'unpaid')}</span></span></button>`;
+ return`<button class="sh" type="button" data-a="editShift" data-id="${esc(s.id)}"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b> <span class="chip">${esc(plab(j.pay||'payroll'))}</span>${s.ovOk||overlaps(s,s.id).length?` <span class="chip u">${t('ov_chip')}</span>`:''}${cashPart(s)?` <span class="chip u">${esc(t('split_chip',fH(+s.cashH)))}</span>`:''}<small>${showDay?fD(s.date)+' · ':''}${fT(s.start)}–${fT(s.end)} · ${fH(h)}</small></span><span class="amt">${j.gig&&(s.amt==null||s.amt==='')?'—':fM(v)}<br><span class="chip${p?'':' u'}">${t(p?'paid':'unpaid')}</span></span></button>`;
 }
 
 /* ---------- shifts ---------- */
@@ -1042,7 +1143,7 @@ function vShifts(){
  const M=wkRef,E=add(M,6),td=today(),pm=paidMap();
  const list=S.shifts.filter(s=>s.date>=M&&s.date<=E).sort(byTime);
  let all=0,lim=0,cash=0,val=0;
- for(const s of list){const h=hrs(s),j=jobOf(s.job);all+=h;val+=pay(s);if(j&&j.pay==='cash')cash+=h;else lim+=h}
+ for(const s of list){const h=hrs(s),j=jobOf(s.job),f=cashPart(s);all+=h;val+=pay(s);if(j&&j.pay==='cash')cash+=h;else{lim+=h*(1-f);cash+=h*f}}
  const days=[];
  for(let i=0;i<7;i++){
   const d=add(M,i),ss=list.filter(s=>s.date===d),cl=classesOn(d);
@@ -1058,20 +1159,35 @@ function vShifts(){
 }
 
 /* ---------- money ---------- */
-let ovP='tw',holOpen=false;
+let ovM='m',ovRef='',holOpen=false;
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='holAcc')holOpen=e.target.open},true);
 const OVK=[['tw','ov_tw'],['lw','ov_lw'],['tm','ov_tm'],['lm','ov_lm'],['l30','ov_l30']];
 function perRange(k,td){const M=mon(td),d=pd(td),y=d.getFullYear(),m=d.getMonth();return{tw:[M,add(M,6)],lw:[add(M,-7),add(M,-1)],tm:[ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))],lm:[ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))],l30:[add(td,-29),td]}[k]}
 function moneyOf(a,b){const x=exSum(a,b),e=earnSum(a,b),inc=e+x.inc,out=x.out+x.goal;return{e,oi:x.inc,inc,out,left:inc-out}}
+function ovRange(){const td=today(),ref=ovRef||td;if(ovM==='w'){const M=mon(ref);return[M,add(M,6)]}const d=pd(ref);return[ymd(new Date(d.getFullYear(),d.getMonth(),1)),ymd(new Date(d.getFullYear(),d.getMonth()+1,0))]}
+function ovOpts(){const td=today(),ds=S.shifts.map(s=>s.date).concat(S.exps.map(e=>e.date)).filter(Boolean).sort();
+ let lo=ds.length?ds[0]:td,hi=ds.length&&ds[ds.length-1]>td?ds[ds.length-1]:td;if(lo>td)lo=td;
+ const out=[];
+ if(ovM==='w'){let M=mon(hi);const L=mon(lo);for(let i=0;i<160&&M>=L;i++,M=add(M,-7))out.push([M,fR(M,add(M,6))+' '+pd(add(M,6)).getFullYear()])}
+ else{let d=pd(hi);d=new Date(d.getFullYear(),d.getMonth(),1);const L=pd(lo);for(let i=0;i<72&&(d.getFullYear()>L.getFullYear()||(d.getFullYear()===L.getFullYear()&&d.getMonth()>=L.getMonth()));i++,d=new Date(d.getFullYear(),d.getMonth()-1,1)){const k=ymd(d);out.push([k,FMT.my.format(utc(k))])}}
+ return out}
 function vOverview(){
- const td=today(),[a,b]=perRange(ovP,td),m=moneyOf(a,b);
- const rows=OVK.map(([k,l])=>{const[x,y]=perRange(k,td),q=moneyOf(x,y);return`<tr${k===ovP?' class="on"':''}><td><b>${t(l)}</b><small>${fR(x,y)}</small></td><td>${fM0(q.inc)}</td><td>${fM0(q.out)}</td><td class="${q.left<0?'neg':'pos'}">${fM0(q.left)}</td></tr>`}).join('');
+ const td=today(),[a,b]=ovRange(),m=moneyOf(a,b),key=a;
+ let opts=ovOpts();if(!opts.some(o=>o[0]===key))opts=[[key,ovM==='w'?fR(a,b)+' '+pd(b).getFullYear():FMT.my.format(utc(a))]].concat(opts);
+ const rows=OVK.map(([k,l])=>{const[x,y]=perRange(k,td),q=moneyOf(x,y),pick=k==='l30'?'':(k==='tw'||k==='lw'?'w':'m'),on=pick===ovM&&x===a&&y===b;return`<tr${on?' class="on"':''}${pick?` data-a="ovrow" data-m="${pick}" data-v="${x}"`:''}><td><b>${t(l)}</b><small>${fR(x,y)}</small></td><td>${fM0(q.inc)}</td><td>${fM0(q.out)}</td><td class="${q.left<0?'neg':'pos'}">${fM0(q.left)}</td></tr>`}).join('');
  const wk=[];for(let i=7;i>=0;i--){const M=add(mon(td),-7*i);wk.push([M,moneyOf(M,add(M,6))])}
  const mx=Math.max(1,...wk.map(([,q])=>Math.max(q.inc,q.out)));
- return`<div class="ovp" role="group">${OVK.map(([k,l])=>`<button type="button" data-a="ovp" data-v="${k}" aria-pressed="${ovP===k}">${t(l)}</button>`).join('')}</div>
- <p class="mut" style="margin:6px 0 0">${fR(a,b)}</p>
- <div class="ovbig"><div><span>${t('ov_earned')}</span><b>${fM(m.inc)}</b>${m.oi?`<small>${esc(t('ov_oi',fM(m.oi)))}</small>`:''}</div><div><span>${t('ov_spent')}</span><b>${fM(m.out)}</b></div><div><span>${t('ov_left')}</span><b class="${m.left<0?'neg':'pos'}">${fM(m.left)}</b></div></div>
- <h2>${t('ov_cmp')}</h2><div style="overflow-x:auto"><table class="wkt ovt"><thead><tr><th></th><th>${t('ov_earned')}</th><th>${t('ov_spent')}</th><th>${t('ov_left')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+ const fz=v=>{const n=fM(v).length;return n<=7?20:n<=9?17:n<=11?15:13};
+ const jb=jobBreak(a,b),ex=exSum(a,b),inc={};for(const e of S.exps)if(e.type==='in'&&e.date>=a&&e.date<=b)inc[e.cat]=(inc[e.cat]||0)+(+e.amt||0);
+ const inRows=jb.map(x=>`<div class="row"><span class="dot" style="background:${jc(x.j)}"></span><span class="grow"><b>${esc(x.j.name)}</b> <span class="chip${x.k==='cash'?' u':''}">${esc(plab(x.k))}</span><small>${t('n_shifts',x.n)} · ${fH(x.h)}</small></span><span class="v">${x.j.gig&&!x.v?'—':fM(x.v)}</span></div>`).join('')+Object.keys(inc).map(k=>`<div class="row"><span class="grow"><b>${esc(catLabel(k))}</b><small>${t('e_in')}</small></span><span class="v">${fM(inc[k])}</span></div>`).join('');
+ const outRows=Object.keys(ex.cat).sort((x,y)=>ex.cat[y]-ex.cat[x]).map(k=>`<div class="row"><span class="grow"><b>${esc(catLabel(k))}</b></span><span class="v">${fM(ex.cat[k])}</span></div>`).join('')+(ex.goal?`<div class="row"><span class="grow"><b>${esc(catLabel('tuition'))}</b></span><span class="v">${fM(ex.goal)}</span></div>`:'');
+ return`<div class="tabs3" role="group">${[['w','wk'],['m','mo']].map(x=>`<button type="button" data-a="ovm" data-v="${x[0]}" aria-pressed="${ovM===x[0]}">${t(x[1])}</button>`).join('')}</div>
+ <div class="ovsel"><button class="nav" type="button" data-a="ovnav" data-v="-1" aria-label="‹">‹</button><select id="ov_sel" aria-label="${esc(t('ov_pick_l'))}">${opts.map(o=>`<option value="${o[0]}"${o[0]===key?' selected':''}>${esc(o[1])}</option>`).join('')}</select><button class="nav" type="button" data-a="ovnav" data-v="1" aria-label="›">›</button></div>
+ <p class="mut" style="margin:6px 0 0;text-align:center">${fR(a,b)}${a<=td&&td<=b?' · '+t('now'):''}</p>
+ <div class="ovbig"><div><span>${t('ov_earned')}</span><b style="font-size:${fz(m.inc)}px">${fM(m.inc)}</b></div><div><span>${t('ov_spent')}</span><b style="font-size:${fz(m.out)}px">${fM(m.out)}</b></div><div><span>${t('ov_left')}</span><b class="${m.left<0?'neg':'pos'}" style="font-size:${fz(m.left)}px">${fM(m.left)}</b></div></div>
+ <h3 class="ovh">${t('ov_from')}</h3><div class="ovsec">${inRows||`<p class="mut">${t('ov_none_in')}</p>`}</div>
+ <h3 class="ovh">${t('ov_to')}</h3><div class="ovsec">${outRows||`<p class="mut">${t('ov_none_out')}</p>`}</div>
+ <h2>${t('ov_cmp')}</h2><p class="note" style="margin-top:-4px">${t('ov_tap')}</p><table class="wkt ovt"><thead><tr><th></th><th>${t('ov_earned')}</th><th>${t('ov_spent')}</th><th>${t('ov_left')}</th></tr></thead><tbody>${rows}</tbody></table>
  <h2>${t('ov_8w')}</h2><p class="note" style="margin-top:0"><span class="lg in"></span> ${t('ov_earned')} &nbsp; <span class="lg out"></span> ${t('ov_spent')}</p>
  ${wk.map(([M,q])=>`<div class="wkrow"><span>${fDM(M)}</span><div class="bars"><i class="in" style="width:${(q.inc/mx*100).toFixed(1)}%"></i><i class="out" style="width:${(q.out/mx*100).toFixed(1)}%"></i></div><b class="${q.left<0?'neg':''}">${fM0(q.left)}</b></div>`).join('')}
  <p class="note">${t('ov_note')}</p>`;
@@ -1096,13 +1212,14 @@ function vEarn(){
  const[a,b,lab]=range(),o=money(a,b),pm=paidMap(),td=today();
  const pays=S.pays.filter(p=>p.date>=a&&p.date<=b).sort((x,y)=>x.date<y.date?1:-1);
  const tot=o.pr.v+o.ct.v+o.cs.v,wait=unpaidPeriods(),inLim=k=>k!=='cash'||S.cfg.cashIn;
- const rows=[['payroll',o.pr],['contract',o.ct],['cash',o.cs]].map(([k,x])=>`<div><span>${esc(plab(k))} <span class="chip${inLim(k)?'':' u'}">${t(inLim(k)?'in_meter':'sep_note')}</span><small class="mut" style="display:block">${fH(x.h)}</small></span><b>${fM(x.v)}</b></div>`).join('');
+ const rows=[['payroll',o.pr],['contract',o.ct],['cash',o.cs]].map(([k,x])=>{const sp=k==='cash'?o.csx.h:0,jh=x.h-sp,inM=inLim(k)||(sp>0.004&&jh<0.004);return`<div><span>${esc(plab(k))} <span class="chip${inM?'':' u'}">${t(inM?'in_meter':'sep_note')}</span><small class="mut" style="display:block">${fH(x.h)}${!inM&&sp>0.004?' · '+esc(t('cash_split_in',fH(sp))):''}</small></span><b>${fM(x.v)}</b></div>`}).join('');
  const tsh=S.trash.filter(e=>e.k==='shift').map(e=>e.o);
  const stat=(jid,shifts)=>{let e=0,due=0,n=0,h=0;for(const s of shifts)if(s.job===jid){const v=pay(s);e+=v;n++;h+=hrs(s);if(!pm[s.id])due+=v}let rec=0;for(const p of S.pays)if(p.job===jid)rec+=+p.amount||0;for(const e2 of S.trash)if(e2.k==='pay'&&e2.o.job===jid&&e2.o.grp&&S.trash.some(x=>x.k==='job'&&x.o.id===jid))rec+=+e2.o.amount||0;return{e,due,n,h,rec}};
  const cyl=j=>t({shift:'cy_shift',w:'cy_w',f:'cy_f',m:'cy_m'}[cycleOf(j)]);
  const live=S.jobs.map(j=>{const x=stat(j.id,S.shifts),nd=tsh.filter(s=>s.job===j.id).length;return`<div class="row"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b> <span class="chip">${esc(plab(j.pay||'payroll'))}</span><small>${esc(cyl(j))}</small><small>${t('n_shifts',x.n)} · ${fH(x.h)} · ${t('earned')} ${fM(x.e)} · ${t('received')} ${fM(x.rec)}</small>${nd?`<button class="link" type="button" data-a="hist" style="min-height:32px;padding:2px 0">${esc(t('n_del',nd))}</button>`:''}</span><span class="end"><b>${fM(x.due)}</b><small>${t('due')}</small></span></div>`}).join('');
  const dead=S.trash.filter(e=>e.k==='job').map(e=>{const j=e.o,x=stat(j.id,tsh);return`<div class="row off"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b> <span class="chip">${t('deleted_l')}</span><small>${t('n_shifts',x.n)} · ${fH(x.h)} · ${t('earned')} ${fM(x.e)}</small></span><button class="btn sm" type="button" data-a="untrash" data-v="${esc(j.grp||j.id)}">${t('restore')}</button></div>`}).join('');
- return`<div class="seg on earnband" style="margin-top:16px"><span class="lab">${t('total_e')} · ${esc(lab)}</span><b class="num" style="font-size:clamp(32px,9vw,42px)">${fM(tot)}</b><div class="two2"><div><b>${fM(o.rec)}</b><span>${t('received')}</span></div><div><b>${fM(o.due+o.short)}</b><span>${t('due')}</span></div></div></div>
+ const mal=moneyAlerts();
+ return`${mal.length?'<div style="margin-top:16px">'+alertBtns(mal)+'</div>':''}<div class="seg on earnband" style="margin-top:16px"><span class="lab">${t('total_e')} · ${esc(lab)}</span><b class="num" style="font-size:clamp(32px,9vw,42px)">${fM(tot)}</b><div class="two2"><div><b>${fM(o.rec)}</b><span>${t('received')}</span></div><div><b>${fM(o.due+o.short)}</b><span>${t('due')}</span></div></div></div>
  <div class="ledger">${rows}</div>
  <h2>${t('wait_pay')}</h2>
  ${wait.length?wait.map(w=>`<div class="wait"><span class="dot" style="background:${jc(w.job)}"></span><span class="grow"><b>${esc(w.job.name)}</b><small>${cycleOf(w.job)==='shift'?fD(w.from):fR(w.from,w.to)}${w.to>td?' · '+t('in_progress'):''} · ${t('n_shifts',w.ids.length)} · ${fH(w.h)}</small></span><span class="end"><b>${fM(w.exp)}</b><br><button class="btn sm p" type="button" data-a="gotPaid" data-id="${esc(w.job.id)}" data-v="${w.from}" style="margin-top:4px">${t('got_paid')}</button></span></div>`).join(''):`<p class="mut">${t('no_wait')}</p>`}
@@ -1291,10 +1408,11 @@ function vLimit(){
   const head=`<div class="wl"><span>${w.u==='d'?pd(w.from).getFullYear():fR(w.from,w.to)}${cur?` <span class="chip">${t('now')}</span>`:''}</span><b>${fU(w.h,w.u)} / ${fN(w.lim)}</b></div><div class="bar"><b style="width:${g.toFixed(1)}%"></b>${red?`<em style="left:${g.toFixed(1)}%;width:${red.toFixed(1)}%"></em>`:''}<i style="left:${(w.lim/sc*100-0.4).toFixed(1)}%"></i></div>`;
   if(w.u==='d')return`<div class="wrow${over?' over':''}" style="padding:10px 0">${head}</div>`;
   const it=winItems(w,r);let yes=0,no=0;for(const x of it){if(x.c)yes+=x.h;else no+=x.h}
-  const det=it.map(x=>{const j=jobOf(x.s.job)||{name:'?'};return`<div class="${x.c?'':'off'}"><span class="dot" style="background:${jc(j)}"></span><span class="grow">${fD(x.s.date)} · ${esc(j.name)} <span class="chip">${esc(plab(j.pay||'payroll'))}</span></span><span>${fH(x.h)}</span></div>`}).join('');
+  const det=it.map(x=>{const j=jobOf(x.s.job)||{name:'?'};return`<div class="${x.c?'':'off'}"><span class="dot" style="background:${jc(j)}"></span><span class="grow">${fD(x.s.date)} · ${esc(j.name)} <span class="chip">${esc(plab(j.pay||'payroll'))}</span>${cashPart(x.s)?` <span class="chip u">${esc(t('split_chip',fH(+x.s.cashH)))}</span>`:''}</span><span>${fH(x.h)}</span></div>`}).join('');
   return`<details class="wrow${over?' over':''}"><summary>${head}</summary><div class="wd"><p class="note" style="margin:0 0 6px">${t('counted_l')}: <b>${fH(yes)}</b>${no?` · ${t('not_counted')}: ${fH(no)}`:''}</p>${det}</div></details>`;
  }).join('');
- return`<div class="wrap"><div class="rule"><span class="lab">${t('rule_t')}</span>
+ const pw=wins(m,r,td).filter(w=>w.from<=td).slice(-12),ovN=pw.filter(w=>w.h>w.lim+1e-9).length;
+ return`<div class="wrap">${ovN?`<p class="alert" style="margin-top:16px">${esc(t('al_over',ovN,pw.length))}</p>`:''}<div class="rule"><span class="lab">${t('rule_t')}</span>
  <h2 style="margin:6px 0 4px">${esc(cName(S.cfg.country))} · ${esc(catName(S.cfg.country,cat().id))}</h2>
  <p>${esc(ruleText(r))}</p>${r.type!=='none'?`<p>${esc(t('counting',counted()))}</p>`:''}
  ${c.src?`<p><a href="${c.src}" target="_blank" rel="noopener">${t('source')} ↗</a></p><p class="note">${esc(t('checked',fDY(CHECKED)))}</p>`:''}
@@ -1339,19 +1457,19 @@ function vSetup(){
  ${S.jobs.length?S.jobs.map(j=>`<button class="row" type="button" data-a="editJob" data-id="${esc(j.id)}"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b><small>${esc(plab(j.pay))} · ${j.gig?t('per_shift'):fM(+(j.rates||{}).base||0)+'/'+t('h')} · ${t({shift:'cy_shift',w:'cy_w',f:'cy_f',m:'cy_m'}[cycleOf(j)])}</small></span>›</button>`).join(''):`<p class="mut">${t('no_jobs')}</p>`}
  <div class="sec-h"><h2>${t('classes')}</h2><button class="btn sm" type="button" data-a="addClass">+ ${t('add_class')}</button></div><p class="note">${t('classes_p')}</p>
  ${S.classes.length?S.classes.slice().sort((a,b)=>a.day-b.day||tm(a.start)-tm(b.start)).map(x=>`<button class="row" type="button" data-a="editClass" data-id="${esc(x.id)}"><span class="grow"><b>${esc(x.name)}</b><small>${wkName(x.day)} · ${fT(x.start)}–${fT(x.end)}</small></span>›</button>`).join(''):`<p class="mut">${t('no_classes')}</p>`}
- <details class="acc" id="holAcc"${holOpen?' open':''}><summary><b>${t('hols')}</b><small>${esc(t('hol_saved',(c.hol||[]).length))}</small></summary><div class="in"><p class="note" style="margin-top:0">${t('hols_p')}</p>${holBlock(false)}
+ ${holDue()?`<button class="alert" type="button" data-a="go" data-v="@hol" style="margin-top:14px">${esc(t('al_hol',regName()))}</button>`:''}<details class="acc" id="holAcc"${holOpen?' open':''}><summary><b>${t('hols')}</b><small>${esc(t('hol_saved',(c.hol||[]).length))}</small></summary><div class="in"><p class="note" style="margin-top:0">${t('hols_p')}</p>${holBlock(false)}
  <h3 style="font-size:17px;margin:14px 0 6px">${t('hol_yours')}</h3>
  <ul class="lst">${(c.hol||[]).slice().sort().map(d=>`<li><span>${fDY(d)}${holName(d)?` <small class="mut">· ${esc(holName(d))}</small>`:''}</span><button class="x" type="button" data-a="rmHol" data-v="${d}" aria-label="${t('delete')}">✕</button></li>`).join('')}</ul>
  <div class="addrow"><label class="f"><span>${t('hol_add_own')}</span><input type="date" id="h_date"></label><button class="btn" type="button" data-a="addHol" style="margin-bottom:14px">${t('add')}</button></div></div></details>
  <h2>${t('meter_s')}</h2>
- <label class="chk"><input type="checkbox" id="c_cash"${c.cashIn?' checked':''}> ${t('cash_in')}</label>
+ <label class="chk"><input type="checkbox" id="c_cash"${c.cashIn?' checked':''}> ${t('cash_in')}</label><p class="note" style="margin-top:0">${t('cash_vis')}</p>
  <h2 id="alarms">${t('alarm_t')}</h2><p class="note">${t('alarm_p')}</p>
  <label class="chk"><input type="checkbox" id="c_ring"${c.ring!==false?' checked':''}> ${t('ring')}</label>
  <label class="f"><span>${t('lead')}</span><select id="c_lead">${[15,30,60,90,120,180].map(m=>`<option value="${m}"${(+c.lead||60)===m?' selected':''}>${m<60?t('min_l',m):t('hr_l',fN(m/60))}</option>`).join('')}</select></label>
  <div class="acts" style="margin-top:0"><button class="btn p" type="button" data-a="testAlarm">${t('test_alarm')}</button></div>
  <h3 style="font-size:17px;margin:18px 0 4px">${t('closed_t')}</h3><p class="note" style="margin-top:0">${t('closed_p')}</p>
  <div class="acts" style="margin-top:0"><button class="btn" type="button" data-a="ics">${t('ics_btn')}</button></div>
- <h2>${t('data')}</h2><p class="note">${t(DB?'data_cloud':'data_local')} ${esc(t('backup_last',c.bk?fDY(ymd(new Date(c.bk))):t('never')))}</p>
+ <h2>${t('data')}</h2>${backupDue()?`<p class="alert">${esc(t('al_backup',S.cfg.bk?Math.floor((Date.now()-S.cfg.bk)/864e5):'14+'))}</p>`:''}<p class="note">${t(DB?'data_cloud':'data_local')} ${esc(t('backup_last',c.bk?fDY(ymd(new Date(c.bk))):t('never')))}</p>
  <div class="acts" style="margin-top:0"><button class="btn" type="button" data-a="hist">${t('history')}</button><button class="btn" type="button" data-a="backup">${t('backup')}</button><button class="btn" type="button" data-a="copyB">${t('copy')}</button>${S.shifts.length?'':`<button class="btn" type="button" data-a="loadEx">${t('load_ex')}</button>`}${c.ex?`<button class="btn" type="button" data-a="clearEx">${t('clear_ex')}</button>`:''}</div>
  <details class="more"><summary>${t('import')}</summary><p class="note">${t('import_p')}</p><input type="file" id="imp_file" accept=".json,application/json,text/plain"><textarea id="imp_txt" style="margin-top:10px" aria-label="${esc(t('import'))}"></textarea><div class="acts"><button class="btn" type="button" data-a="restore">${t('restore')}</button></div></details>
  <details class="more"><summary>${t('dev_t')}</summary><p class="note">${t('dev_p')}</p><div class="acts" style="margin-top:0"><button class="btn" type="button" data-a="preview">${t('preview_btn')}</button><button class="btn d" type="button" data-a="reset">${t('reset_btn')}</button>${hasSnap()?`<button class="btn" type="button" data-a="undoReset">${t('undo_reset')}</button>`:''}</div></details>
@@ -1371,6 +1489,8 @@ function shiftForm(s,isNew){
  <div class="two"><label class="f"><span>${t('start')}</span><input type="time" id="sf_start" value="${esc(s.start)}"></label><label class="f"><span>${t('end')}</span><input type="time" id="sf_end" value="${esc(s.end)}"></label></div>
  <label class="chk"><input type="checkbox" id="sf_ph"${s.ph?' checked':''}> ${t('ph')}</label>
  <label class="f"><span id="sf_amtl"></span><input type="number" inputmode="decimal" step="0.01" min="0" id="sf_amt" value="${s.amt==null?'':esc(s.amt)}"></label>
+ <div id="sf_splitw"><label class="chk"><input type="checkbox" id="sf_split"${+s.cashH>0?' checked':''}> ${t('split_chk')}</label>
+ <div id="sf_splitbox"${+s.cashH>0?'':' hidden'}><label class="f"><span>${t('split_h')}</span><input type="number" inputmode="decimal" step="0.25" min="0" id="sf_cashh" value="${+s.cashH>0?esc(s.cashH):''}"></label></div></div>
  ${paidRow(s,isNew)}
  <details class="more"${(s.brk||s.note)?' open':''}><summary>${t('more')}</summary>
  <label class="f"><span>${t('brk')}</span><input type="number" inputmode="numeric" min="0" step="5" id="sf_brk" value="${s.brk||''}"></label>
@@ -1380,15 +1500,18 @@ function shiftForm(s,isNew){
  ${isNew?'':`<button class="btn" type="button" data-a="dupShift">${t('dup')}</button><button class="btn d" type="button" data-a="delShift">${t('delete')}</button>`}</div></form>`;
 }
 function paidRow(s,isNew){const pid=paidMap()[s.id];if(pid){const p=S.pays.find(x=>x.id===pid);return`<p class="note">${esc(t('paid_on',p?fD(p.date):''))}</p>`}const j=jobOf(s.job);return`<label class="chk"><input type="checkbox" id="sf_paid"${isNew&&j&&cycleOf(j)==='shift'?' checked':''}> ${t('paid_now')}</label>`}
-function readShift(){const g=$,a=g('sf_amt').value;return{id:g('fShift').dataset.id,job:g('sf_job').value,date:g('sf_date').value,start:g('sf_start').value,end:g('sf_end').value,ph:g('sf_ph').checked,brk:Math.max(0,+g('sf_brk').value||0),amt:a===''?null:Math.max(0,+a),note:g('sf_note').value.trim()}}
+function readShift(){const g=$,a=g('sf_amt').value,j=jobOf(g('sf_job').value),ch=g('sf_split')&&g('sf_split').checked&&j&&!j.gig&&j.pay!=='cash'?Math.max(0,+g('sf_cashh').value||0):0;return{id:g('fShift').dataset.id,job:g('sf_job').value,date:g('sf_date').value,start:g('sf_start').value,end:g('sf_end').value,ph:g('sf_ph').checked,brk:Math.max(0,+g('sf_brk').value||0),amt:a===''?null:Math.max(0,+a),cashH:ch,note:g('sf_note').value.trim()}}
 function shiftPreview(){
  if(!$('fShift'))return;
  const s=readShift(),j=jobOf(s.job),el=$('pv');
  $('sf_amtl').textContent=j&&j.gig?t('amt_gig')+' ('+country().cur+')':t('amt_opt');
+ if($('sf_splitw'))$('sf_splitw').hidden=!j||j.gig||j.pay==='cash';
  if(!j||!s.date||!s.start||!s.end){el.innerHTML='';return}
  if(s.start===s.end){el.innerHTML=`<p class="warn">${t('same_time')}</p>`;return}
- const showPay=!j.gig||s.amt!=null;
- let h=`<p class="pvm"><b>${fH(hrs(s))}</b>${tm(s.end)<=tm(s.start)?' · '+t('overnight'):''}${showPay?' · <b>'+fM(pay(s))+'</b>':''} · <span class="chip">${esc(plab(j.pay||'payroll'))}</span></p>`;
+ const showPay=!j.gig||s.amt!=null,f=cashPart(s),H=hrs(s),V=pay(s);
+ let h=`<p class="pvm"><b>${fH(H)}</b>${tm(s.end)<=tm(s.start)?' · '+t('overnight'):''}${showPay?' · <b>'+fM(V)+'</b>':''} · <span class="chip">${esc(plab(j.pay||'payroll'))}</span></p>`;
+ if(s.cashH>H+1e-9)h+=`<p class="warn">${esc(t('split_err',fH(H)))}</p>`;
+ else if(f>0)h+=`<p class="pvm">${esc(plab(j.pay||'payroll'))} <b>${fH(H*(1-f))}</b> · ${fM(V*(1-f))} &nbsp;+&nbsp; ${esc(plab('cash'))} <b>${fH(H*f)}</b> · ${fM(V*f)}</p><p class="note" style="margin-top:0">${t('split_note')}</p>`;
  const ov=overlaps(s,s.id);if(ov.length)h+=`<p class="warn">${esc(t('warn_overlap',ov.map(x=>(jobOf(x.job)||{name:'?'}).name+' '+fD(x.date)+' '+fT(x.start)+'–'+fT(x.end)).join(', ')))}</p>`;
  const bad=impact(s,s.id,rule());
  if(bad)h+=`<p class="warn">${esc(t('warn_lim',fU(bad.h,bad.u),bad.u==='d'?String(pd(bad.from).getFullYear()):fR(bad.from,bad.to),fU(bad.lim,bad.u)))}</p>`;
@@ -1526,8 +1649,9 @@ async function saveShift(){
  if(!s.date||!s.start||!s.end){err.textContent=t('fill');return}
  if(s.start===s.end){err.textContent=t('same_time');return}
  if(j.gig&&s.amt==null){err.textContent=t('amt_req');$('sf_amt').focus();return}
+ if(s.cashH>hrs(s)+1e-9){err.textContent=t('split_err',fH(hrs(s)));$('sf_cashh').focus();return}
  const paidNow=$('sf_paid')?$('sf_paid').checked:false,old=S.shifts.find(x=>x.id===s.id);
- let rec=Object.assign({},old||{},s);
+ let rec=Object.assign({},old||{},s);if(!(rec.cashH>0))delete rec.cashH;
  if(old&&old.job!==s.job){
   const v=await ask({icon:'?',title:t('job_t'),msg:t('job_m',(jobOf(old.job)||{name:'?'}).name,j.name),btns:[{v:'move',t:t('move_shift',j.name),c:'p'},{v:'new',t:t('add_new')},{v:'x',t:t('cancel')}]});
   if(v!=='move'&&v!=='new')return;
@@ -1599,7 +1723,9 @@ const A={
  holLater:()=>{S.cfg.holSeen=holKey();putCfg();closeSheet();render()},
  hist:()=>openSheet(histSheet()),
  wk:b=>{const v=+b.dataset.v;wkRef=v?add(wkRef,v):mon(today());render()},
- ovp:b=>{ovP=b.dataset.v;render()},
+ ovm:b=>{const[a]=ovRange();ovM=b.dataset.v;ovRef=a<=today()&&today()<=ovRange()[1]?'':a;render()},
+ ovnav:b=>{const v=+b.dataset.v,[a]=ovRange();if(ovM==='w')ovRef=add(a,7*v);else{const d=pd(a);ovRef=ymd(new Date(d.getFullYear(),d.getMonth()+v,1))}render()},
+ ovrow:b=>{ovM=b.dataset.m;ovRef=b.dataset.v;render();const el=document.querySelector('.ovsel');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},
  mp:b=>{mp=b.dataset.v;mRef=today();render()},
  msub:b=>{msub=b.dataset.v;render()},
  mnav:b=>{const v=+b.dataset.v;if(mp==='w')mRef=add(mRef,7*v);else{const d=pd(mRef);mRef=ymd(new Date(d.getFullYear(),d.getMonth()+v,1))}render()},
@@ -1643,9 +1769,12 @@ const A={
  startRun:async b=>{const now=new Date(),cur=dn(ymd(now))*1440+now.getHours()*60+now.getMinutes(),j=jobOf(b.dataset.id)||{name:''};
   const on=S.shifts.find(s=>{if(!s.date||!s.start||!s.end||s.start===s.end)return false;const[x,y]=span(s);return x<=cur&&cur<y});
   if(on){const v=await ask({icon:'!',title:t('ov_t'),msg:t('run_ov',(jobOf(on.job)||{name:'?'}).name,fT(on.start)+'–'+fT(on.end),j.name),btns:[{v:'go',t:t('start_any'),c:'p'},{v:'x',t:t('cancel')}]});if(v!=='go')return}
-  S.cfg.run={job:b.dataset.id,t:Date.now()};putCfg();render()},
- stopRun:()=>{const r=S.cfg.run;if(!r)return;const a=new Date(r.t),z=new Date();S.cfg.run=null;putCfg();render();
-  openShift({id:uid('s'),job:r.job,date:ymd(a),start:pad(a.getHours())+':'+pad(a.getMinutes()),end:pad(z.getHours())+':'+pad(z.getMinutes()),ph:(S.cfg.hol||[]).includes(ymd(a)),brk:0,amt:null,note:''},true)},
+  closeSheet();S.cfg.run={job:b.dataset.id,t:Date.now()};putCfg();render()},
+ stopRun:()=>gigStopSheet(),
+ gigLater:()=>gigFinish(true),
+ gigAdd:()=>gigPickSheet(),
+ gigNew:b=>{const j=gigMake(b.dataset.v);if(!j)return;closeSheet();A.startRun({dataset:{id:j.id}})},
+ gigNewOwn:()=>{const el=$('gig_name');if(!el||!el.value.trim()){if(el)el.focus();return}const j=gigMake(el.value);if(!j)return;closeSheet();A.startRun({dataset:{id:j.id}})},
  showAll:()=>{showAll=true;render()},
  loadEx:()=>{if(previewSaved){A.backApp();return}if(S.shifts.length)return;S.cfg.lang=S.cfg.lang||LG;example();tab='home';if(location.hash.slice(1)!=='home')location.hash='home';render();window.scrollTo(0,0)},
  clearEx:()=>{clearExample();render();toast(t('deleted'))},
@@ -1663,12 +1792,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dlg').hidden){closeAsk('x');return}if(!$('ov').hidden)closeSheet()});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(TABS.includes(v)){tab=v;showAll=false;render();window.scrollTo(0,0)}});
-document.addEventListener('input',e=>{const id=e.target.id;if(id&&id.startsWith('w_')&&$('w_perr'))$('w_perr').textContent='';if(id&&id.startsWith('pp_')&&$('pp_err'))$('pp_err').textContent='';if(id&&id.startsWith('sf_'))shiftPreview();if(id==='pf_amt'){amtTouched=true;paySum()}
+document.addEventListener('input',e=>{const id=e.target.id;if(id&&id.startsWith('w_')&&$('w_perr'))$('w_perr').textContent='';if(id&&id.startsWith('pp_')&&$('pp_err'))$('pp_err').textContent='';if(id&&id.startsWith('sf_'))shiftPreview();if(id&&id.startsWith('gs_')){if($('gs_err'))$('gs_err').textContent='';gigPreview()}if(id==='pf_amt'){amtTouched=true;paySum()}
  if(id==='lf_part')partTouched=true;
  if(id==='lf_total'&&!partTouched){const v=+e.target.value||0;$('lf_part').value=v?r2(v/2):''}
  if(id==='lf_total'||id==='lf_part')splitLabel()});
 document.addEventListener('scroll',e=>{if(e.target&&e.target.id==='slides')carDots()},true);
-document.addEventListener('pointerdown',audioUnlock,true);
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,audioUnlock,true));
 setInterval(checkAlarms,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(checkAlarms,800)});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#car'))carHold=Date.now()+9000},true);
 document.addEventListener('change',e=>{
@@ -1681,6 +1810,8 @@ document.addEventListener('change',e=>{
  if(id==='c_cat'){c.cat=el.value;putCfg();render();return}
  if(el.dataset&&el.dataset.per){const ids=el.dataset.per.split(',');document.querySelectorAll('#pf_list input').forEach(x=>{if(ids.includes(x.value))x.checked=el.checked});paySum();return}
  if(id==='sf_job'&&el.value!=='__new'&&$('fShift').dataset.new&&$('sf_paid')){const j=jobOf(el.value);$('sf_paid').checked=!!j&&cycleOf(j)==='shift'}
+ if(id==='ov_sel'){ovRef=el.value;render();return}
+ if(id==='sf_split'){const w=$('sf_splitbox');if(w)w.hidden=!el.checked;if(el.checked&&$('sf_cashh'))$('sf_cashh').focus();shiftPreview();return}
  if(id==='sf_job'){if(el.value==='__new'){const keep=readShift();openJob(null,true,j=>openShift(Object.assign(keep,{job:j.id}),!S.shifts.some(s=>s.id===keep.id)));return}shiftPreview()}
  if(id==='sf_date'){$('sf_ph').checked=(c.hol||[]).includes(el.value);shiftPreview()}
  if(id==='jf_gig')$('jf_rates').hidden=el.checked;
@@ -1714,6 +1845,7 @@ document.addEventListener('submit',e=>{
   putCfg();tab='home';if(location.hash.slice(1)!=='home')location.hash='home';render();window.scrollTo(0,0);return;
  }
  if(f.id==='fShift'){saveShift();return}
+ if(f.id==='fGig'){gigFinish(false);return}
  if(f.id==='fJob'){
   const name=$('jf_name').value.trim();if(!name){$('jf_err').textContent=t('name_req');$('jf_name').focus();return}
   const v=id=>{const x=$(id).value;return x===''?'':Math.max(0,+x)};
@@ -1802,7 +1934,14 @@ document.addEventListener('submit',e=>{
   S.cfg.goal=f.dataset.id;putCfg();closeSheet();msub='goal';render();toast(t('saved'));return;
  }
 });
-setInterval(()=>{if(S.cfg.run&&tab==='home'&&$('runL')){const j=jobOf(S.cfg.run.job);if(!j)return;const a=new Date(S.cfg.run.t),mins=Math.round((Date.now()-S.cfg.run.t)/60000);$('runL').textContent=t('running',j.name,fT(pad(a.getHours())+':'+pad(a.getMinutes())))+' · '+fH(mins/60)}},30000);
+/* live countdowns on Home: tick every second */
+function tick(nf){if(document.hidden)return;const now=Date.now();let flip=false;
+ document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,up=el.dataset.up==='1';let ms=up?now-to:to-now;if(ms<=0){if(!up)flip=true;ms=0}
+  const sec=Math.floor(ms/1000),b=el.querySelectorAll('b');if(b.length<3)return;b[0].textContent=pad(Math.floor(sec/3600));b[1].textContent=pad(Math.floor(sec%3600/60));b[2].textContent=pad(sec%60)});
+ document.querySelectorAll('[data-pg]').forEach(el=>{const[a,z]=el.dataset.pg.split('|').map(Number);el.style.width=Math.max(0,Math.min(100,(now-a)/(z-a)*100)).toFixed(2)+'%'});
+ document.querySelectorAll('[data-sofar]').forEach(el=>{const[a,z]=el.dataset.ab.split('|').map(Number);el.textContent=t('so_far',fM(+el.dataset.sofar*Math.max(0,Math.min(1,(now-a)/(z-a)))))});
+ if(!nf&&flip&&tab==='home'&&S.cfg.ob&&$('ov').hidden&&$('dlg').hidden)render()}
+setInterval(tick,1000);
 
 saveLocal();migrate();
 useLang(S.cfg.lang||guessLang());initDB();
