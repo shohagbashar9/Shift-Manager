@@ -56,9 +56,12 @@ input::-webkit-date-and-time-value{text-align:start}
 .wm b{font-weight:700}
 .lsel{width:auto;max-width:150px;min-height:40px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;flex:none}
 .thm{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.thm.don{color:#e5484d;border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.08)}.thm.don svg{width:21px;height:21px}
+.donhero{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(229,72,77,.12);color:#e5484d;margin:4px 0 12px}.donhero svg{width:34px;height:34px}
+.foot.ctr{text-align:center}.foot.copy{margin-top:14px;padding-bottom:8px}
 .thm svg{width:20px;height:20px}
 </style>
-<header class="top"><span class="brand" id="brand"></span><span class="hr"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share><button class="thm" id="thmBtn" type="button" data-a="theme" aria-label="Day or night"></button></span></header>
+<header class="top"><span class="brand" id="brand"></span><span class="hr"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share><button class="thm don" id="donBtn" type="button" data-a="donate" aria-label="Donate"></button><button class="thm" id="thmBtn" type="button" data-a="theme" aria-label="Day or night"></button></span></header>
 
 <style>
 main{padding-bottom:120px}
@@ -371,7 +374,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.7.2';
+const APP_VER='3.8';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -672,10 +675,10 @@ alarm_t:'Alarms',alarm_p:'While Shift Manager is open on your screen, it rings a
 lead:'Alarm before a shift',min_l:'{0} minutes before',hr_l:'{0} h before',ics_btn:'Add to my phone calendar',ics_none:'Nothing new to add.',ics_done:'Calendar file ready with {0} items. Open it to add them.',
 what_happened:'What happened',add_loan:'Add loan',mf_shifts:'Earned from shifts',mf_spent:'Spent',mf_goal:'Paid towards tuition',mf_left:'Money left',
 mf_note:'Money you lent or borrowed is not counted here. See Loans.',rec_none:'No regular payments added yet.',ics_short:'Add to phone calendar',alarm_short:'Alarm settings',inst_t:'Put Shift Manager on your Home Screen',inst_p:'In Safari, tap Share {i}, then choose “Add to Home Screen”. It then opens like an app, even without internet.',inst_p2:'Use your browser’s menu and choose “Install app” or “Add to Home screen”. It then opens like an app, even without internet.',inst_btn:'Install',inst_x:'Not now',p_note_local:'Your profile is saved on this phone. Download a backup now and then.',p_ph_note:'Use your mobile number in {0}.',p_err_ph_cc:'Enter a mobile number from {0} ({1}), for example {2}.',
-ov_t:'Overview',ov_tw:'This week',ov_lw:'Last week',ov_tm:'This month',ov_lm:'Last month',ov_l30:'Last 30 days',ov_earned:'Earned',ov_spent:'Spent',ov_left:'Left',ov_oi:'incl. {0} other money',ov_cmp:'Compare',ov_8w:'Last 8 weeks',
+ov_tab:'Overview',ov_tw:'This week',ov_lw:'Last week',ov_tm:'This month',ov_lm:'Last month',ov_l30:'Last 30 days',ov_earned:'Earned',ov_spent:'Spent',ov_left:'Left',ov_oi:'incl. {0} other money',ov_cmp:'Compare',ov_8w:'Last 8 weeks',
 ov_note:'Earned counts your shifts on the day you worked, plus other money you added. Spent includes tuition payments. Loans are not counted.',hol_saved:'{0} saved',dup_t:'Added twice?',dup_m:'{0} is already in your list. Are you adding it again on purpose, or by mistake?',dup_add:'Yes, add it again',dup_no:'No, it was a mistake',dup_not:'Not added.',
 dup_auto:'{0} ({1}) is due on {2} and would be added by itself, but this is already in your list:',dup_skip:'Skip this one',dup_t2:'Same thing twice?',dup_q:'These look like the same thing. Keep both, or delete one?',dup_keep:'Keep both',dup_del:'Delete {0}',dup_later:'Decide later',
-dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',al_missed:'Missed while the app was closed (no sound): {0}',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
+dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',nat:'Your nationality',nat_pick:'Choose your country',copyr:'© {0} Shift Manager. All rights reserved.',don_aria:'Donate',don_t:'Support Shift Manager',don_p:'Shift Manager is free, with no ads, and it never sells your data. If it helps you, a small donation keeps it running and growing.',don_btn:'Donate with {0}',don_note:'You pay on {0} with a card or PayPal. Shift Manager never sees your card details.',don_later:'Not now',don_soon:'Donations open soon. Thank you for wanting to help!',al_missed:'Missed while the app was closed (no sound): {0}',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
 closed_t:'When the app is closed',closed_p:'A phone does not let any web page ring while it is closed or locked. To be safe, also add your shifts, bills and loans to your phone calendar; your phone will then ring even when Shift Manager is closed.',
 p_t:'Profile',p_create:'Your profile',p_name:'Your name',p_name_ph:'e.g. John Doe',p_nick:'What should we call you? (optional)',p_phone:'Mobile number',p_email:'Email',p_code:'Country code',p_uni:'University or college',p_course:'Course',p_city:'City',p_about:'About me',
 p_photo:'Change photo',p_photo_add:'Add photo',p_photo_rm:'Remove photo',p_edit:'Edit profile',p_add:'Your profile',p_add_btn:'Create your profile',p_add_p:'Add your name, photo and mobile or email.',
@@ -808,7 +811,8 @@ const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 const langOpts=()=>LANGS.map(x=>`<option value="${x[0]}"${LG===x[0]?' selected':''}>${x[1]}</option>`).join('');
 function isDark(){const m=S.cfg.theme,r=document.documentElement;if(m==='dark')return true;if(m==='light')return false;return r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)}
-function applyTheme(){const m=S.cfg.theme,r=document.documentElement;if(m==='light'||m==='dark')r.dataset.mode=m;else delete r.dataset.mode;const b=$('thmBtn');b.innerHTML=isDark()?SUN:MOON;b.setAttribute('aria-label',t(isDark()?'th_day':'th_night'))}
+const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.6h1.8c.8-1.5 2.3-2.6 4.4-2.6 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+function applyTheme(){const m=S.cfg.theme,r=document.documentElement;if(m==='light'||m==='dark')r.dataset.mode=m;else delete r.dataset.mode;const b=$('thmBtn');b.innerHTML=isDark()?SUN:MOON;b.setAttribute('aria-label',t(isDark()?'th_day':'th_night'));const d=$('donBtn');if(d){d.innerHTML=HEART;d.setAttribute('aria-label',t('don_aria'))}}
 function applyLang(){
  document.documentElement.lang=LG;document.documentElement.dir=LG==='ur'?'rtl':'ltr';mkFmt();
  $('brand').innerHTML=LOGO(30)+'<span class="wm"><b>Shift</b> Manager</span>';
@@ -876,7 +880,7 @@ function render(){
  const app=$('app');
  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const ob=S.cfg.ob;$('tabs').hidden=!ob;if(ob&&!previewSaved)postRecs();
- const fabLab=!ob?'':(tab==='home'||tab==='shifts')?t('add_shift'):'';
+ const fabLab=!ob?'':tab==='shifts'?t('add_shift'):'';
  $('fab').hidden=!fabLab;$('fab').textContent='+ '+fabLab;
  if(!ob){app.innerHTML=vWelcome();carStart();hdrBrand();return}
  app.innerHTML=({home:vHome,shifts:vShifts,money:vMoney,limit:vLimit,setup:vSetup})[tab]();hdrBrand();tick(true);navDots();
@@ -978,6 +982,18 @@ function profForm(){const p=S.prof||defProf();profPhoto=p.photo||'';
  <p class="note">${t(DB?'p_note':'p_note_local')}</p><p class="err" id="pp_err"></p>
  <div class="acts"><button class="btn p" type="submit">${t('save')}</button><button class="btn" type="button" data-a="close">${t('cancel')}</button></div></form>`}
 async function readPhoto(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const Z=192,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),m=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,Z,Z);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(url)}}
+/* Donations: paste the public page link from Ko-fi (for example https://ko-fi.com/yourname) into url to switch the Donate button on.
+   Money goes from the supporter, through Ko-fi, straight into the owner's own PayPal or Stripe account; the app never sees card details. */
+const DONATE={name:'Ko-fi',url:''};
+function donateSheet(){openSheet(`<div class="donhero">${HEART}</div><h2>${t('don_t')}</h2><p>${t('don_p')}</p>
+ <div class="acts">${DONATE.url?`<a class="btn p" href="${esc(DONATE.url)}" target="_blank" rel="noopener">${esc(t('don_btn',DONATE.name))}</a>`:`<button class="btn p" type="button" data-a="donSoon">${esc(t('don_btn',DONATE.name))}</button>`}<button class="btn" type="button" data-a="close">${t('don_later')}</button></div>
+ <p class="note">${esc(t('don_note',DONATE.name))}</p>`)}
+/* every country (UN members, plus Palestine, Vatican City, Kosovo, Taiwan, Hong Kong and Macao), named in the app language and sorted A to Z */
+const NAT='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VE VN YE ZM ZW VA PS XK TW HK MO'.split(' ');
+function natName(c){try{const n=new Intl.DisplayNames([LG,'en'],{type:'region'}).of(c);if(n&&n!==c)return n}catch(e){}try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c)||c}catch(e){return c}}
+function natOpts(v){let col;try{col=new Intl.Collator(LG)}catch(e){col=new Intl.Collator('en')}
+ const l=NAT.map(c=>[c,natName(c)]).sort((a,b)=>col.compare(a[1],b[1]));
+ return`<option value=""${v?'':' selected'}>${t('nat_pick')}</option>`+l.map(([c,n])=>`<option value="${c}"${c===v?' selected':''}>${esc(n)}</option>`).join('')}
 const SOCIAL=[['fb','Facebook',''],['ig','Instagram',''],['x','X',''],['yt','YouTube','']];
 const SICON={fb:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8v3h2.6V21z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>',x:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.7-5.9-5.4 5.9h-3l7-7.9L2.4 3.5h6.2l4.3 5.4zm-1 15.4h1.7L7.3 5.1H5.5z"/></svg>',yt:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10.2 9v6l5.2-3z" fill="#ff0000"/></svg>'};
 
@@ -1216,7 +1232,7 @@ function range(){
  return['0000-01-01','9999-12-31',t('all')];
 }
 function vMoney(){
- const sub=`<div class="subnav" role="group">${[['ov','ov_t'],['earn','earnings'],['spend','spending'],['loans','loans'],['goal','goal']].map(x=>`<button type="button" data-a="msub" data-v="${x[0]}" aria-pressed="${msub===x[0]}">${t(x[1])}</button>`).join('')}</div>`;
+ const sub=`<div class="subnav" role="group">${[['ov','ov_tab'],['earn','earnings'],['spend','spending'],['loans','loans'],['goal','goal']].map(x=>`<button type="button" data-a="msub" data-v="${x[0]}" aria-pressed="${msub===x[0]}">${t(x[1])}</button>`).join('')}</div>`;
  if(msub==='goal')return`<div class="wrap">${sub}</div>`+vGoal();
  if(msub==='loans')return`<div class="wrap">${sub}${vLoans()}</div>`;
  if(msub==='ov')return`<div class="wrap">${sub}${vOverview()}</div>`;
@@ -1461,7 +1477,7 @@ function vSetup(){
  const c=S.cfg,cr=cat().r,p=S.prof||{};
  return`<div class="wrap">
  ${installBox()}<div class="pcard">${avatar(56)}<div class="grow"><b>${esc(p.name||t('p_add'))}</b><small>${esc(contactText(p))||esc(t('p_add_p'))}</small></div><button class="btn sm${p.name?'':' p'}" type="button" data-a="profile">${t(p.name?'p_edit':'p_add_btn')}</button></div>
- <div class="two"><label class="f"><span>${t('language')}</span><select id="c_lang">${langOpts()}</select></label><label class="f"><span>${t('theme')}</span><select id="c_theme">${[['auto','th_auto'],['light','th_day'],['dark','th_night']].map(x=>`<option value="${x[0]}"${(c.theme||'auto')===x[0]?' selected':''}>${t(x[1])}</option>`).join('')}</select></label></div>${LG!=='en'?`<p class="note" style="margin-top:-6px">${t('lang_note')}</p>`:''}
+ <div class="two"><label class="f"><span>${t('language')}</span><select id="c_lang">${langOpts()}</select></label><label class="f"><span>${t('nat')}</span><select id="c_nat">${natOpts((S.prof&&S.prof.nat)||'')}</select></label></div>${LG!=='en'?`<p class="note" style="margin-top:-6px">${t('lang_note')}</p>`:''}
  <h2>${t('s_visa')}</h2>
  <label class="f"><span>${t('country')}</span><select id="c_country">${ctyOpts(c.country)}</select></label>
  <label class="f"><span>${t('visa')}</span>${catSelect(c.country,cat().id,'c_cat')}</label>
@@ -1492,7 +1508,7 @@ function vSetup(){
  <details class="more"><summary>${t('import')}</summary><p class="note">${t('import_p')}</p><input type="file" id="imp_file" accept=".json,application/json,text/plain"><textarea id="imp_txt" style="margin-top:10px" aria-label="${esc(t('import'))}"></textarea><div class="acts"><button class="btn" type="button" data-a="restore">${t('restore')}</button></div></details>
  <details class="more"><summary>${t('dev_t')}</summary><p class="note">${t('dev_p')}</p><div class="acts" style="margin-top:0"><button class="btn" type="button" data-a="preview">${t('preview_btn')}</button><button class="btn d" type="button" data-a="reset">${t('reset_btn')}</button>${hasSnap()?`<button class="btn" type="button" data-a="undoReset">${t('undo_reset')}</button>`:''}</div></details>
  <h2>${t('social_t')}</h2><p class="note" style="margin-top:0">${t('social_p')}</p><div class="soc">${SOCIAL.map(([k,n,u])=>u?`<a class="sb ${k}" href="${esc(u)}" aria-label="${n}">${SICON[k]}</a>`:`<button class="sb ${k}" type="button" data-a="soon" aria-label="${n}">${SICON[k]}</button>`).join('')}</div>
- <p class="foot">${esc(t('version',APP_VER))} · ${t('whats_new')}</p><p class="foot" style="margin-top:8px">${t('foot')}</p></div>`;
+ <p class="foot ctr">${esc(t('version',APP_VER))}</p><p class="foot ctr" style="margin-top:8px">${t('foot')}</p><p class="foot ctr copy">${esc(t('copyr',new Date().getFullYear()>2026?'2026–'+new Date().getFullYear():'2026'))}</p></div>`;
 }
 const wkName=d=>FMT.wl.format(utc(add('2024-01-01',(+d||1)-1)));
 
@@ -1718,6 +1734,8 @@ function markBackup(){S.cfg.bk=Date.now();putCfg()}
 const A={
  go:b=>{if(b.dataset.v==='@hol')holSheet();else if(b.dataset.v==='@dup'){if(tab!=='money'||msub!=='spend')goTab('money:spend');setTimeout(resolveDup,250)}else goTab(b.dataset.v)},
  setLang:b=>{S.cfg.lang=b.dataset.v;if(S.cfg.ob)putCfg();else saveLocal();if(!$('ov').hidden)closeSheet();useLang(b.dataset.v)},
+ donate:()=>donateSheet(),
+ donSoon:()=>toast(t('don_soon')),
  fab:()=>{if(tab==='money'&&msub==='spend')A.addExp();else if(tab==='money'&&msub==='loans')A.addLoan();else openShift(newShift(),true)},
  addShift:b=>openShift(newShift(b.dataset.v),true),
  editShift:b=>{const s=S.shifts.find(x=>x.id===b.dataset.id);if(s)openShift(Object.assign({},s),false)},
@@ -1822,6 +1840,7 @@ document.addEventListener('change',e=>{
  const el=e.target,id=el.id,c=S.cfg;
  if(id==='w_lang'||id==='c_lang'){S.cfg.lang=el.value;if(S.cfg.ob)putCfg();else saveLocal();useLang(el.value);return}
  if(id==='c_theme'){c.theme=el.value;putCfg();applyTheme();return}
+ if(id==='c_nat'){S.prof=Object.assign(S.prof||defProf(),{nat:el.value});putProf();toast(t('saved'));return}
  if(id==='c_region'||id==='s_region'){c.region=el.value;c.holSeen='';putCfg();if(id==='s_region')holSheet();else render();return}
  if(id==='jf_cycle'){$('jf_anw').hidden=!['w','f'].includes(el.value);return}
  if(id==='w_cat'){c.cat=el.value;$('w_rule').textContent=ruleText(rule());return}

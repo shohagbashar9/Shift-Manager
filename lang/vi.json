@@ -323,7 +323,7 @@
 "feat3_t": "Mục tiêu tiết kiệm",
 "feat3_p": "Biết mỗi ngày cần kiếm bao nhiêu cho học phí và sinh hoạt.",
 "s_where": "Bạn học ở đâu",
-"ov_t": "Tổng quan",
+"ov_t": "Hai ca cùng một lúc",
 "ov_m": "Ca này trùng giờ với {0}. Thường thì không thể làm ở hai nơi cùng lúc. Đây là nhầm lẫn, hay bạn cố ý?",
 "ov_fix": "Nhầm rồi, để tôi sửa",
 "ov_keep": "Giữ cả hai, đúng rồi",
@@ -609,5 +609,16 @@
 "gig_pick_p": "Phổ biến ở {0}. Nếu không có ứng dụng của bạn, hãy nhập tên bên dưới.",
 "gig_del": "Giao đồ ăn & hàng tạp hóa",
 "gig_ride": "Chở khách",
-"al_missed": "Đã bỏ lỡ khi ứng dụng đóng (không có âm thanh): {0}"
+"al_missed": "Đã bỏ lỡ khi ứng dụng đóng (không có âm thanh): {0}",
+"nat": "Quốc tịch của bạn",
+"nat_pick": "Chọn quốc gia của bạn",
+"don_aria": "Ủng hộ",
+"don_t": "Ủng hộ Shift Manager",
+"don_p": "Shift Manager miễn phí, không quảng cáo và không bao giờ bán dữ liệu của bạn. Nếu ứng dụng giúp ích cho bạn, một khoản ủng hộ nhỏ sẽ giúp nó tiếp tục hoạt động và phát triển.",
+"don_btn": "Ủng hộ qua {0}",
+"don_note": "Bạn thanh toán trên {0} bằng thẻ hoặc PayPal. Shift Manager không bao giờ thấy thông tin thẻ của bạn.",
+"don_later": "Để sau",
+"don_soon": "Sắp mở nhận ủng hộ. Cảm ơn bạn đã muốn giúp!",
+"copyr": "© {0} Shift Manager. Bảo lưu mọi quyền.",
+"ov_tab": "Tổng quan"
 }

@@ -323,7 +323,7 @@
 "feat3_t": "Ipon na layunin",
 "feat3_p": "Alamin kung magkano ang kikitain bawat araw para sa tuition at pamumuhay.",
 "s_where": "Saan ka nag-aaral",
-"ov_t": "Buod",
+"ov_t": "Dalawang shift sa parehong oras",
 "ov_m": "Sumasabay ang shift na ito sa {0}. Karaniwan, hindi ka puwedeng magtrabaho sa dalawang lugar nang sabay. Mali ba ito, o sinadya mo?",
 "ov_fix": "Mali, aayusin ko",
 "ov_keep": "Panatilihin pareho, tama ito",
@@ -609,5 +609,16 @@
 "gig_pick_p": "Sikat sa {0}. Kung wala rito ang sa iyo, i-type ang pangalan sa ibaba.",
 "gig_del": "Delivery ng pagkain at grocery",
 "gig_ride": "Sakay",
-"al_missed": "Lumipas habang nakasara ang app (walang tunog): {0}"
+"al_missed": "Lumipas habang nakasara ang app (walang tunog): {0}",
+"nat": "Iyong nasyonalidad",
+"nat_pick": "Piliin ang bansa mo",
+"don_aria": "Mag-donate",
+"don_t": "Suportahan ang Shift Manager",
+"don_p": "Libre ang Shift Manager, walang ads, at hindi nito ibinebenta ang data mo. Kung nakakatulong ito sa iyo, ang maliit na donasyon ay tumutulong para tuloy-tuloy itong gumana at gumanda.",
+"don_btn": "Mag-donate sa {0}",
+"don_note": "Magbabayad ka sa {0} gamit ang card o PayPal. Hindi kailanman nakikita ng Shift Manager ang detalye ng card mo.",
+"don_later": "Hindi muna",
+"don_soon": "Malapit nang magbukas ang donasyon. Salamat sa gustong tumulong!",
+"copyr": "© {0} Shift Manager. Nakalaan ang lahat ng karapatan.",
+"ov_tab": "Buod"
 }

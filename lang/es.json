@@ -323,7 +323,7 @@
 "feat3_t": "Meta de ahorro",
 "feat3_p": "Sabe cuánto ganar cada día para la matrícula y la vida diaria.",
 "s_where": "Dónde estudias",
-"ov_t": "Resumen",
+"ov_t": "Dos turnos a la misma hora",
 "ov_m": "Este turno se cruza con {0}. Normalmente no se puede trabajar en dos sitios a la vez. ¿Es un error o lo hiciste a propósito?",
 "ov_fix": "Es un error, lo corrijo",
 "ov_keep": "Mantener ambos, está bien",
@@ -609,5 +609,16 @@
 "gig_pick_p": "Populares en {0}. Si la tuya no está, escribe su nombre abajo.",
 "gig_del": "Reparto de comida y compras",
 "gig_ride": "Viajes",
-"al_missed": "Pasó mientras la app estaba cerrada (sin sonido): {0}"
+"al_missed": "Pasó mientras la app estaba cerrada (sin sonido): {0}",
+"nat": "Tu nacionalidad",
+"nat_pick": "Elige tu país",
+"don_aria": "Donar",
+"don_t": "Apoya a Shift Manager",
+"don_p": "Shift Manager es gratis, no tiene anuncios y nunca vende tus datos. Si te ayuda, una pequeña donación lo mantiene funcionando y creciendo.",
+"don_btn": "Donar con {0}",
+"don_note": "Pagas en {0} con tarjeta o PayPal. Shift Manager nunca ve los datos de tu tarjeta.",
+"don_later": "Ahora no",
+"don_soon": "Las donaciones abren pronto. ¡Gracias por querer ayudar!",
+"copyr": "© {0} Shift Manager. Todos los derechos reservados.",
+"ov_tab": "Resumen"
 }

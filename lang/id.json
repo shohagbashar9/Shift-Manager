@@ -323,7 +323,7 @@
 "feat3_t": "Target tabungan",
 "feat3_p": "Tahu berapa yang harus dihasilkan tiap hari untuk uang kuliah dan biaya hidup.",
 "s_where": "Tempat kamu kuliah",
-"ov_t": "Ringkasan",
+"ov_t": "Dua shift di jam yang sama",
 "ov_m": "Shift ini bentrok dengan {0}. Biasanya kamu tidak bisa kerja di dua tempat sekaligus. Ini salah, atau memang sengaja?",
 "ov_fix": "Salah, akan saya perbaiki",
 "ov_keep": "Simpan keduanya, ini benar",
@@ -609,5 +609,16 @@
 "gig_pick_p": "Populer di {0}. Kalau aplikasimu tidak ada, ketik namanya di bawah.",
 "gig_del": "Antar makanan & belanjaan",
 "gig_ride": "Ojek & taksi online",
-"al_missed": "Terlewat saat aplikasi tertutup (tanpa suara): {0}"
+"al_missed": "Terlewat saat aplikasi tertutup (tanpa suara): {0}",
+"nat": "Kewarganegaraanmu",
+"nat_pick": "Pilih negaramu",
+"don_aria": "Donasi",
+"don_t": "Dukung Shift Manager",
+"don_p": "Shift Manager gratis, tanpa iklan, dan tidak pernah menjual datamu. Kalau aplikasi ini membantumu, donasi kecil membuatnya tetap berjalan dan berkembang.",
+"don_btn": "Donasi lewat {0}",
+"don_note": "Kamu membayar di {0} dengan kartu atau PayPal. Shift Manager tidak pernah melihat data kartumu.",
+"don_later": "Nanti saja",
+"don_soon": "Donasi segera dibuka. Terima kasih sudah mau membantu!",
+"copyr": "© {0} Shift Manager. Hak cipta dilindungi.",
+"ov_tab": "Ringkasan"
 }
