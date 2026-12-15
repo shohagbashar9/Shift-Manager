@@ -294,7 +294,27 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 .row .amt{text-align:end;font-weight:600;white-space:nowrap;direction:ltr}
 .car::before{content:'';position:absolute;inset:0 0 auto 0;height:96px;background:linear-gradient(rgba(0,0,0,.3),transparent);z-index:1;pointer-events:none}
 .brandover{z-index:2}.dots{z-index:2}
-.subnav button{font-size:15px;padding:0 4px}
+.subnav{overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}
+.subnav button{font-size:15px;padding:0 10px;flex:1 0 auto;white-space:nowrap}
+.ovp{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}.ovp::-webkit-scrollbar{display:none}
+.ovp button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.ovp button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ovbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ovbig div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.ovbig span{display:block;font-size:13px;color:var(--mut)}.ovbig b{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif;margin-top:2px;overflow-wrap:anywhere}.ovbig small{display:block;font-size:12px;color:var(--mut)}
+.ovt td small{display:block;font-size:12px;color:var(--mut);font-weight:400}.ovt tr.on td{background:var(--mist)}
+.wkrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.wkrow .bars{display:grid;gap:3px}.wkrow i,.lg{display:block;height:8px;border-radius:4px;min-width:2px}
+.wkrow i.in,.lg.in{background:var(--g)}.wkrow i.out,.lg.out{background:#e0795a}
+.lg{display:inline-block;width:14px;vertical-align:middle}
+.acc{border:1px solid var(--line);border-radius:16px;margin-top:22px;background:var(--card)}
+.acc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;min-height:56px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary b{font:700 19px/1.2 "Space Grotesk",sans-serif;flex:1}
+.acc>summary small{color:var(--mut);font-size:14px}
+.acc>summary::after{content:'';width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .2s}
+.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.acc .in{padding:0 16px 8px}
 .greet{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:12px}
 .greet b{display:block;font:700 20px/1.2 "Space Grotesk",sans-serif}.greet small{color:var(--mut);font-size:14px}
 .avb{border:0;background:none;padding:0;border-radius:50%;flex:none}
@@ -329,7 +349,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.5';
+const APP_VER='3.6';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -524,7 +544,7 @@ sync_local:'Saved on this device',sync_cloud:'Saved to your account',sync_err:'N
 w_t:'Your shifts, hours and money in one place',w_p:'Pick your country and visa. Shift Manager counts your hours against the right limit and keeps track of every payment.',
 language:'Language',choose_lang:'Choose language',lang_note:'Translations are new. If a word reads wrong, tell the person who shared this app.',
 country:'Country',other_country:'Another country',visa:'Visa type',course_start:'Course start date',course_hint:'Your work limit starts from this day.',
-first_job:'Your first job (you can add more later)',job_name:'Job or company name',job_ph:'e.g. Night security',pay_type:'Paid by',base_rate:'Hourly rate',
+first_job:'Your first job (you can add more later)',job_name:'Job or company name',job_ph:'e.g. {0}',pay_type:'Paid by',base_rate:'Hourly rate',
 start_btn:'Start',try_ex:'Try it with example data',
 pl_cash:'Cash',pl_self:'Self-employed',pl_contractor:'Contractor',pl_payroll:'Payroll',pl_freelance:'Freelance',pl_contract:'Contract',
 left_wk:'You can still work {0} this week',left_none:'No hours left this week',over_by:'Over the limit by {0}',left_yr:'{0} full days left this year',
@@ -587,7 +607,7 @@ reached:'Goal reached',mark_done:'Mark as done',past_goals:'Past goals',use_goal
 history:'History and deleted items',hist_p:'Nothing is ever lost. Deleted items stay here and can be restored, and every change is kept.',
 deleted_items:'Deleted items',no_deleted:'No deleted items.',activity:'Recent activity',no_activity:'No activity yet.',
 ev_add:'Added',ev_edit:'Edited',ev_del:'Deleted',k_shift:'Shift',k_pay:'Payment',k_job:'Job',k_class:'Class',k_exp:'Money entry',k_goal:'Goal',
-version:'Version {0}',whats_new:'New: works as a free web app you can put on your iPhone Home Screen, even without internet.',
+version:'Version {0}',whats_new:'New: a money overview for this week, last week and each month, mobile numbers checked for your study country, and a tidier holidays section.',
 c_AU_std:'Student: Bachelor, Masters (coursework), Diploma, VET or English',c_AU_res:'Student: Masters by research or PhD',c_AU_dep:'Family member of a student (not Masters or PhD)',c_AU_depm:'Family member of a Masters or PhD student',c_AU_tr:'Graduate visa 485 (TR)',c_AU_pr:'PR or citizen',c_AU_whv:'Working holiday (417 or 462)',
 c_UK_deg:'Student: degree level (Bachelor, Masters, PhD)',c_UK_below:'Student: below degree level (foundation, pre-sessional)',c_UK_grad:'Graduate route',c_UK_ilr:'ILR or citizen',
 c_CA_sp:'Study permit (off-campus work)',c_CA_pgwp:'Post-graduation work permit',c_CA_pr:'PR or citizen',
@@ -623,11 +643,13 @@ coming:'Coming up',rem_t:'Reminders',rem_bill:'Pay {1} for {0}',rem_pay:'Pay {0}
 alarm_t:'Alarms',alarm_p:'While Shift Manager is open on your screen, it rings an alarm before each shift, and in the evening before and the morning of each bill or loan payment. Tap Test the alarm once so your phone allows the sound.',
 lead:'Alarm before a shift',min_l:'{0} minutes before',hr_l:'{0} h before',ics_btn:'Add to my phone calendar',ics_none:'Nothing new to add.',ics_done:'Calendar file ready with {0} items. Open it to add them.',
 what_happened:'What happened',add_loan:'Add loan',mf_shifts:'Earned from shifts',mf_spent:'Spent',mf_goal:'Paid towards tuition',mf_left:'Money left',
-mf_note:'Money you lent or borrowed is not counted here. See Loans.',rec_none:'No regular payments added yet.',ics_short:'Add to phone calendar',alarm_short:'Alarm settings',inst_t:'Put Shift Manager on your Home Screen',inst_p:'In Safari, tap Share {i}, then choose “Add to Home Screen”. It then opens like an app, even without internet.',inst_p2:'Use your browser’s menu and choose “Install app” or “Add to Home screen”. It then opens like an app, even without internet.',inst_btn:'Install',inst_x:'Not now',p_note_local:'Your profile is saved on this phone. Download a backup now and then.',dup_t:'Added twice?',dup_m:'{0} is already in your list. Are you adding it again on purpose, or by mistake?',dup_add:'Yes, add it again',dup_no:'No, it was a mistake',dup_not:'Not added.',
+mf_note:'Money you lent or borrowed is not counted here. See Loans.',rec_none:'No regular payments added yet.',ics_short:'Add to phone calendar',alarm_short:'Alarm settings',inst_t:'Put Shift Manager on your Home Screen',inst_p:'In Safari, tap Share {i}, then choose “Add to Home Screen”. It then opens like an app, even without internet.',inst_p2:'Use your browser’s menu and choose “Install app” or “Add to Home screen”. It then opens like an app, even without internet.',inst_btn:'Install',inst_x:'Not now',p_note_local:'Your profile is saved on this phone. Download a backup now and then.',p_ph_note:'Use your mobile number in {0}.',p_err_ph_cc:'Enter a mobile number from {0} ({1}), for example {2}.',
+ov_t:'Overview',ov_tw:'This week',ov_lw:'Last week',ov_tm:'This month',ov_lm:'Last month',ov_l30:'Last 30 days',ov_earned:'Earned',ov_spent:'Spent',ov_left:'Left',ov_oi:'incl. {0} other money',ov_cmp:'Compare',ov_8w:'Last 8 weeks',
+ov_note:'Earned counts your shifts on the day you worked, plus other money you added. Spent includes tuition payments. Loans are not counted.',hol_saved:'{0} saved',dup_t:'Added twice?',dup_m:'{0} is already in your list. Are you adding it again on purpose, or by mistake?',dup_add:'Yes, add it again',dup_no:'No, it was a mistake',dup_not:'Not added.',
 dup_auto:'{0} ({1}) is due on {2} and would be added by itself, but this is already in your list:',dup_skip:'Skip this one',dup_t2:'Same thing twice?',dup_q:'These look like the same thing. Keep both, or delete one?',dup_keep:'Keep both',dup_del:'Delete {0}',dup_later:'Decide later',
 dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
 closed_t:'When the app is closed',closed_p:'A phone does not let any web page ring while it is closed or locked. To be safe, also add your shifts, bills and loans to your phone calendar; your phone will then ring even when Shift Manager is closed.',
-p_t:'Profile',p_create:'Your profile',p_name:'Your name',p_name_ph:'e.g. Shohag',p_nick:'What should we call you? (optional)',p_phone:'Mobile number',p_email:'Email',p_code:'Country code',p_uni:'University or college',p_course:'Course',p_city:'City',p_about:'About me',
+p_t:'Profile',p_create:'Your profile',p_name:'Your name',p_name_ph:'e.g. John Doe',p_nick:'What should we call you? (optional)',p_phone:'Mobile number',p_email:'Email',p_code:'Country code',p_uni:'University or college',p_course:'Course',p_city:'City',p_about:'About me',
 p_photo:'Change photo',p_photo_add:'Add photo',p_photo_rm:'Remove photo',p_edit:'Edit profile',p_add:'Your profile',p_add_btn:'Create your profile',p_add_p:'Add your name, photo and mobile or email.',
 p_note:'Your profile is saved with your data and comes with you to your other devices.',p_err_name:'Write your name.',p_err_phone:'Check the mobile number.',p_err_email:'Check the email address.',bad_photo:'That photo could not be opened. Try another one.',
 greet:'{0}, {1}',g_morning:'Good morning',g_noon:'Good afternoon',g_aft:'Good afternoon',g_eve:'Good evening',g_night:'Good evening',
@@ -813,7 +835,7 @@ function clearExample(){
 /* ---------- ui state ---------- */
 const TABS=['home','shifts','money','limit','setup'];
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-let wkRef=mon(today()),mp='w',mRef=today(),msub='earn',showAll=false,lastGrp=null,toastT=null;
+let wkRef=mon(today()),mp='w',mRef=today(),msub='ov',showAll=false,lastGrp=null,toastT=null;
 
 function toast(msg,undo){
  const el=$('toast');el.innerHTML=esc(msg)+(undo?` <button type="button" data-a="undo">${t('undo')}</button>`:'');el.hidden=false;
@@ -869,14 +891,14 @@ function vWelcome(){
  <div class="stepc"><h3>${t('language')}</h3><select id="w_lang" aria-label="${esc(t('language'))}">${langOpts()}</select></div>
  <div class="stepc"><h3>${t('p_create')}</h3>
  <label class="f"><span>${t('p_name')}</span><input type="text" id="w_name" maxlength="60" autocomplete="name" placeholder="${esc(t('p_name_ph'))}" value="${esc((S.prof||{}).name||'')}"></label>
- ${contactFields('w',S.prof||{})}<p class="err" id="w_perr"></p></div>
+ ${contactFields('w',S.prof||{},c.country)}<p class="err" id="w_perr"></p></div>
  <div class="stepc"><h3>${t('s_where')}</h3>
  <label class="f"><span>${t('country')}</span><select id="w_country">${ctyOpts(c.country)}</select></label>
  <label class="f"><span>${t('visa')}</span><span id="w_catw">${catSelect(c.country,c.cat,'w_cat')}</span></label>
  <p class="selnote" id="w_rule">${esc(ruleText(rule()))}</p>
  <label class="f" style="margin:0"><span>${t('course_start')}</span><input type="date" id="w_start" value="${esc(c.start)}"><small class="mut">${t('course_hint')}</small></label></div>
  <div class="stepc"><h3>${t('first_job')}</h3>
- <label class="f"><span>${t('job_name')}</span><input type="text" id="w_job" maxlength="60" placeholder="${esc(t('job_ph'))}"></label>
+ <label class="f"><span>${t('job_name')}</span><input type="text" id="w_job" maxlength="60" placeholder="${esc(jobPh(c.country))}"></label>
  <div class="f"><span>${t('pay_type')}</span><div class="seg3" id="w_pay">${payRadios('w_pay','payroll')}</div></div>
  <label class="f" style="margin:0"><span id="w_ratel">${t('base_rate')} (${esc(country().cur)})</span><input type="number" id="w_rate" inputmode="decimal" min="0" step="0.01"></label></div>
  <div class="acts"><button class="btn p" type="submit">${t('start_btn')}</button><button class="btn" type="button" data-a="loadEx">${t('try_ex')}</button></div>
@@ -894,13 +916,20 @@ const defDial=()=>({UK:'GB',OT:'AU'})[S.cfg.country]||S.cfg.country||'AU';
 const dialOpts=sel=>DIALS.map(([c,d])=>`<option value="${c}"${c===sel?' selected':''}>${flag(c)} +${d} ${esc(isoName(c))}</option>`).join('');
 const dialOf=c=>(DIALS.find(x=>x[0]===c)||['','61'])[1];
 function contactText(p){if(!p)return'';if(p.via==='email'&&p.email)return p.email;if(p.phone)return'+'+dialOf(p.dial)+' '+p.phone;return p.email||''}
-function contactFields(pre,p){const via=p.via==='email'?'email':'phone';
+const JOB_EX={AU:'Coles, Woolworths',UK:'Tesco, Sainsbury’s',CA:'Tim Hortons, Walmart',NZ:'Woolworths, Pak’nSave',IE:'Tesco, Dunnes Stores',US:'Walmart, Target',DE:'Lidl, REWE',OT:'McDonald’s, KFC'};
+const jobPh=cc=>t('job_ph',JOB_EX[cc]||JOB_EX.OT);
+const PH={AU:{iso:'AU',re:/^4\d{8}$/,ex:'04XX XXX XXX',tr:1},UK:{iso:'GB',re:/^7\d{9}$/,ex:'07XXX XXXXXX',tr:1},CA:{iso:'CA',re:/^[2-9]\d{2}[2-9]\d{6}$/,ex:'XXX XXX XXXX'},US:{iso:'US',re:/^[2-9]\d{2}[2-9]\d{6}$/,ex:'XXX XXX XXXX'},NZ:{iso:'NZ',re:/^2\d{7,9}$/,ex:'02X XXX XXXX',tr:1},IE:{iso:'IE',re:/^8[3-9]\d{7}$/,ex:'08X XXX XXXX',tr:1},DE:{iso:'DE',re:/^1[5-7]\d{8,9}$/,ex:'01XX XXXXXXXX',tr:1}};
+function phoneNorm(raw,iso,re){let d=String(raw||'').replace(/\D/g,'');const code=dialOf(iso);if(d.startsWith('00'))d=d.slice(2);const strip=x=>(code==='1'&&x.length===11&&x[0]==='1'?x.slice(1):x).replace(/^0+/,'');const c1=strip(d),c2=d.startsWith(code)?strip(d.slice(code.length)):null;if(re){if(c2!==null&&re.test(c2)&&!re.test(c1))return c2;return c1}if(/^\s*(\+|00)/.test(String(raw||''))&&c2!==null)return c2;return c1}
+const studyCC=pre=>pre==='w'&&$('w_country')?$('w_country').value:S.cfg.country;
+function contactFields(pre,p,cc){const via=p.via==='email'?'email':'phone',P=PH[cc],dial=P?P.iso:(p.dial||defDial());
  return`<div class="seg3 seg2" style="margin-bottom:12px">${['phone','email'].map(k=>`<label><input type="radio" name="${pre}_via" value="${k}"${via===k?' checked':''}><span>${t(k==='phone'?'p_phone':'p_email')}</span></label>`).join('')}</div>
- <div class="f" id="${pre}_phw"${via==='email'?' hidden':''}><span>${t('p_phone')}</span><div class="phone"><select id="${pre}_dial" aria-label="${esc(t('p_code'))}">${dialOpts(p.dial||defDial())}</select><input type="tel" id="${pre}_phone" inputmode="tel" autocomplete="tel-national" maxlength="20" value="${esc(p.phone||'')}" aria-label="${esc(t('p_phone'))}"></div></div>
+ <div class="f" id="${pre}_phw"${via==='email'?' hidden':''}><span>${t('p_phone')}</span><div class="phone"><select id="${pre}_dial" aria-label="${esc(t('p_code'))}"${P?' disabled':''}>${dialOpts(dial)}</select><input type="tel" id="${pre}_phone" inputmode="tel" autocomplete="tel-national" maxlength="20" value="${esc(p.phone&&(!P||p.dial===P.iso)?p.phone:'')}" placeholder="${P?P.ex:''}" aria-label="${esc(t('p_phone'))}"></div>${P?`<small class="mut">${esc(t('p_ph_note',cName(cc)))}</small>`:''}</div>
  <label class="f" id="${pre}_emw"${via==='phone'?' hidden':''}><span>${t('p_email')}</span><input type="email" id="${pre}_email" autocomplete="email" maxlength="120" value="${esc(p.email||'')}"></label>`}
-function readContact(pre){const via=(document.querySelector(`input[name=${pre}_via]:checked`)||{}).value||'phone';
- if(via==='email'){const e=$(pre+'_email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return{err:'p_err_email',focus:pre+'_email'};return{v:{via,email:e}}}
- const ph=$(pre+'_phone').value.replace(/[^\d]/g,'').replace(/^0+/,'');if(ph.length<6||ph.length>14)return{err:'p_err_phone',focus:pre+'_phone'};return{v:{via,dial:$(pre+'_dial').value,phone:ph}}}
+function syncDial(pre,cc){const sel=$(pre+'_dial'),inp=$(pre+'_phone');if(!sel)return;const P=PH[cc];if(P){sel.value=P.iso;sel.disabled=true;inp.placeholder=P.ex}else{sel.disabled=false;inp.placeholder=''}const w=$(pre+'_phw'),n=w&&w.querySelector('small.mut');if(n)n.remove();if(P&&w)w.insertAdjacentHTML('beforeend',`<small class="mut">${esc(t('p_ph_note',cName(cc)))}</small>`)}
+function readContact(pre,cc){const via=(document.querySelector(`input[name=${pre}_via]:checked`)||{}).value||'phone';
+ if(via==='email'){const e=$(pre+'_email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return{err:t('p_err_email'),focus:pre+'_email'};return{v:{via,email:e}}}
+ const P=PH[cc];if(P){const ph=phoneNorm($(pre+'_phone').value,P.iso,P.re);if(!P.re.test(ph))return{err:t('p_err_ph_cc',cName(cc),'+'+dialOf(P.iso),P.ex),focus:pre+'_phone'};return{v:{via,dial:P.iso,phone:ph}}}
+ const iso=$(pre+'_dial').value,ph=phoneNorm($(pre+'_phone').value,iso);if(ph.length<6||ph.length>14)return{err:t('p_err_phone'),focus:pre+'_phone'};return{v:{via,dial:iso,phone:ph}}}
 const UICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>';
 function avatarOf(photo,name,sz){const ph=String(photo||'');if(ph.startsWith('data:image/'))return`<img class="av" src="${esc(ph)}" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px" alt="">`;const n=String(name||'').trim(),ini=n?n.split(/\s+/).map(w=>[...w][0]).slice(0,2).join('').toUpperCase():'';return`<span class="av ini" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px">${ini?esc(ini):UICON}</span>`}
 const avatar=sz=>avatarOf((S.prof||{}).photo,(S.prof||{}).name,sz);
@@ -914,7 +943,7 @@ function profForm(){const p=S.prof||defProf();profPhoto=p.photo||'';
  <div class="pph"><span id="pp_av">${avatarOf(profPhoto,p.name,84)}</span><div class="acts" style="margin:0"><label class="btn sm"><span id="pp_lbl">${t(profPhoto?'p_photo':'p_photo_add')}</span><input type="file" id="pp_file" accept="image/*" hidden></label><button class="btn sm" type="button" data-a="rmPhoto" id="pp_rm"${profPhoto?'':' hidden'}>${t('p_photo_rm')}</button></div></div>
  <label class="f"><span>${t('p_name')}</span><input type="text" id="pp_name" maxlength="60" autocomplete="name" value="${esc(p.name||'')}" placeholder="${esc(t('p_name_ph'))}"></label>
  <label class="f"><span>${t('p_nick')}</span><input type="text" id="pp_nick" maxlength="30" autocomplete="nickname" value="${esc(p.nick||'')}" placeholder="${esc(callName(p)||t('p_name_ph'))}"></label>
- ${contactFields('pp',p)}
+ ${contactFields('pp',p,S.cfg.country)}
  <label class="f"><span>${t('p_uni')}</span><input type="text" id="pp_uni" maxlength="80" value="${esc(p.uni||'')}"></label>
  <div class="two"><label class="f"><span>${t('p_course')}</span><input type="text" id="pp_course" maxlength="80" value="${esc(p.course||'')}"></label><label class="f"><span>${t('p_city')}</span><input type="text" id="pp_city" maxlength="60" value="${esc(p.city||'')}"></label></div>
  <label class="f"><span>${t('p_about')}</span><textarea id="pp_about" maxlength="300" rows="3">${esc(p.about||'')}</textarea></label>
@@ -1029,15 +1058,34 @@ function vShifts(){
 }
 
 /* ---------- money ---------- */
+let ovP='tw',holOpen=false;
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='holAcc')holOpen=e.target.open},true);
+const OVK=[['tw','ov_tw'],['lw','ov_lw'],['tm','ov_tm'],['lm','ov_lm'],['l30','ov_l30']];
+function perRange(k,td){const M=mon(td),d=pd(td),y=d.getFullYear(),m=d.getMonth();return{tw:[M,add(M,6)],lw:[add(M,-7),add(M,-1)],tm:[ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))],lm:[ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))],l30:[add(td,-29),td]}[k]}
+function moneyOf(a,b){const x=exSum(a,b),e=earnSum(a,b),inc=e+x.inc,out=x.out+x.goal;return{e,oi:x.inc,inc,out,left:inc-out}}
+function vOverview(){
+ const td=today(),[a,b]=perRange(ovP,td),m=moneyOf(a,b);
+ const rows=OVK.map(([k,l])=>{const[x,y]=perRange(k,td),q=moneyOf(x,y);return`<tr${k===ovP?' class="on"':''}><td><b>${t(l)}</b><small>${fR(x,y)}</small></td><td>${fM0(q.inc)}</td><td>${fM0(q.out)}</td><td class="${q.left<0?'neg':'pos'}">${fM0(q.left)}</td></tr>`}).join('');
+ const wk=[];for(let i=7;i>=0;i--){const M=add(mon(td),-7*i);wk.push([M,moneyOf(M,add(M,6))])}
+ const mx=Math.max(1,...wk.map(([,q])=>Math.max(q.inc,q.out)));
+ return`<div class="ovp" role="group">${OVK.map(([k,l])=>`<button type="button" data-a="ovp" data-v="${k}" aria-pressed="${ovP===k}">${t(l)}</button>`).join('')}</div>
+ <p class="mut" style="margin:6px 0 0">${fR(a,b)}</p>
+ <div class="ovbig"><div><span>${t('ov_earned')}</span><b>${fM(m.inc)}</b>${m.oi?`<small>${esc(t('ov_oi',fM(m.oi)))}</small>`:''}</div><div><span>${t('ov_spent')}</span><b>${fM(m.out)}</b></div><div><span>${t('ov_left')}</span><b class="${m.left<0?'neg':'pos'}">${fM(m.left)}</b></div></div>
+ <h2>${t('ov_cmp')}</h2><div style="overflow-x:auto"><table class="wkt ovt"><thead><tr><th></th><th>${t('ov_earned')}</th><th>${t('ov_spent')}</th><th>${t('ov_left')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <h2>${t('ov_8w')}</h2><p class="note" style="margin-top:0"><span class="lg in"></span> ${t('ov_earned')} &nbsp; <span class="lg out"></span> ${t('ov_spent')}</p>
+ ${wk.map(([M,q])=>`<div class="wkrow"><span>${fDM(M)}</span><div class="bars"><i class="in" style="width:${(q.inc/mx*100).toFixed(1)}%"></i><i class="out" style="width:${(q.out/mx*100).toFixed(1)}%"></i></div><b class="${q.left<0?'neg':''}">${fM0(q.left)}</b></div>`).join('')}
+ <p class="note">${t('ov_note')}</p>`;
+}
 function range(){
  if(mp==='w'){const M=mon(mRef);return[M,add(M,6),fR(M,add(M,6))]}
  if(mp==='m'){const d=pd(mRef),a=ymd(new Date(d.getFullYear(),d.getMonth(),1)),b=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));return[a,b,FMT.my.format(utc(a))]}
  return['0000-01-01','9999-12-31',t('all')];
 }
 function vMoney(){
- const sub=`<div class="subnav" role="group">${[['earn','earnings'],['spend','spending'],['loans','loans'],['goal','goal']].map(x=>`<button type="button" data-a="msub" data-v="${x[0]}" aria-pressed="${msub===x[0]}">${t(x[1])}</button>`).join('')}</div>`;
+ const sub=`<div class="subnav" role="group">${[['ov','ov_t'],['earn','earnings'],['spend','spending'],['loans','loans'],['goal','goal']].map(x=>`<button type="button" data-a="msub" data-v="${x[0]}" aria-pressed="${msub===x[0]}">${t(x[1])}</button>`).join('')}</div>`;
  if(msub==='goal')return`<div class="wrap">${sub}</div>`+vGoal();
  if(msub==='loans')return`<div class="wrap">${sub}${vLoans()}</div>`;
+ if(msub==='ov')return`<div class="wrap">${sub}${vOverview()}</div>`;
  const[,,lab]=range();
  const per=`<div class="tabs3" role="group">${[['w','wk'],['m','mo'],['a','all']].map(x=>`<button type="button" data-a="mp" data-v="${x[0]}" aria-pressed="${mp===x[0]}">${t(x[1])}</button>`).join('')}</div>
  <div class="wkbar">${mp!=='a'?`<button class="nav" type="button" data-a="mnav" data-v="-1" aria-label="‹">‹</button>`:''}<h2>${esc(lab)}</h2>${mp!=='a'?`<button class="nav" type="button" data-a="mnav" data-v="1" aria-label="›">›</button>`:''}</div>`;
@@ -1291,10 +1339,10 @@ function vSetup(){
  ${S.jobs.length?S.jobs.map(j=>`<button class="row" type="button" data-a="editJob" data-id="${esc(j.id)}"><span class="dot" style="background:${jc(j)}"></span><span class="grow"><b>${esc(j.name)}</b><small>${esc(plab(j.pay))} · ${j.gig?t('per_shift'):fM(+(j.rates||{}).base||0)+'/'+t('h')} · ${t({shift:'cy_shift',w:'cy_w',f:'cy_f',m:'cy_m'}[cycleOf(j)])}</small></span>›</button>`).join(''):`<p class="mut">${t('no_jobs')}</p>`}
  <div class="sec-h"><h2>${t('classes')}</h2><button class="btn sm" type="button" data-a="addClass">+ ${t('add_class')}</button></div><p class="note">${t('classes_p')}</p>
  ${S.classes.length?S.classes.slice().sort((a,b)=>a.day-b.day||tm(a.start)-tm(b.start)).map(x=>`<button class="row" type="button" data-a="editClass" data-id="${esc(x.id)}"><span class="grow"><b>${esc(x.name)}</b><small>${wkName(x.day)} · ${fT(x.start)}–${fT(x.end)}</small></span>›</button>`).join(''):`<p class="mut">${t('no_classes')}</p>`}
- <h2>${t('hols')}</h2><p class="note">${t('hols_p')}</p>${holBlock(false)}
+ <details class="acc" id="holAcc"${holOpen?' open':''}><summary><b>${t('hols')}</b><small>${esc(t('hol_saved',(c.hol||[]).length))}</small></summary><div class="in"><p class="note" style="margin-top:0">${t('hols_p')}</p>${holBlock(false)}
  <h3 style="font-size:17px;margin:14px 0 6px">${t('hol_yours')}</h3>
  <ul class="lst">${(c.hol||[]).slice().sort().map(d=>`<li><span>${fDY(d)}${holName(d)?` <small class="mut">· ${esc(holName(d))}</small>`:''}</span><button class="x" type="button" data-a="rmHol" data-v="${d}" aria-label="${t('delete')}">✕</button></li>`).join('')}</ul>
- <div class="addrow"><label class="f"><span>${t('hol_add_own')}</span><input type="date" id="h_date"></label><button class="btn" type="button" data-a="addHol" style="margin-bottom:14px">${t('add')}</button></div>
+ <div class="addrow"><label class="f"><span>${t('hol_add_own')}</span><input type="date" id="h_date"></label><button class="btn" type="button" data-a="addHol" style="margin-bottom:14px">${t('add')}</button></div></div></details>
  <h2>${t('meter_s')}</h2>
  <label class="chk"><input type="checkbox" id="c_cash"${c.cashIn?' checked':''}> ${t('cash_in')}</label>
  <h2 id="alarms">${t('alarm_t')}</h2><p class="note">${t('alarm_p')}</p>
@@ -1365,7 +1413,7 @@ function jobForm(j,isNew){
  const r=j.rates||{},cnt=S.shifts.filter(s=>s.job===j.id).length;
  const num=(id,v)=>`<input type="number" id="${id}" inputmode="decimal" min="0" step="0.01" value="${esc(v??'')}">`;
  return`<h2>${t(isNew?'add_job':'edit_job')}</h2><form id="fJob" data-id="${esc(j.id)}" novalidate>
- <label class="f"><span>${t('job_name')}</span><input type="text" id="jf_name" maxlength="60" value="${esc(j.name||'')}" placeholder="${esc(t('job_ph'))}"></label>
+ <label class="f"><span>${t('job_name')}</span><input type="text" id="jf_name" maxlength="60" value="${esc(j.name||'')}" placeholder="${esc(jobPh(S.cfg.country))}"></label>
  <div class="f"><span>${t('pay_type')}</span><div class="seg3">${payRadios('jf_pay',j.pay||'payroll')}</div></div>
  <label class="chk"><input type="checkbox" id="jf_gig"${j.gig?' checked':''}> ${t('gig')}</label>
  <div id="jf_rates"${j.gig?' hidden':''}><div class="f"><span>${t('rates')} (${esc(country().cur)})</span></div>
@@ -1551,6 +1599,7 @@ const A={
  holLater:()=>{S.cfg.holSeen=holKey();putCfg();closeSheet();render()},
  hist:()=>openSheet(histSheet()),
  wk:b=>{const v=+b.dataset.v;wkRef=v?add(wkRef,v):mon(today());render()},
+ ovp:b=>{ovP=b.dataset.v;render()},
  mp:b=>{mp=b.dataset.v;mRef=today();render()},
  msub:b=>{msub=b.dataset.v;render()},
  mnav:b=>{const v=+b.dataset.v;if(mp==='w')mRef=add(mRef,7*v);else{const d=pd(mRef);mRef=ymd(new Date(d.getFullYear(),d.getMonth()+v,1))}render()},
@@ -1614,7 +1663,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dlg').hidden){closeAsk('x');return}if(!$('ov').hidden)closeSheet()});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(TABS.includes(v)){tab=v;showAll=false;render();window.scrollTo(0,0)}});
-document.addEventListener('input',e=>{const id=e.target.id;if(id&&id.startsWith('sf_'))shiftPreview();if(id==='pf_amt'){amtTouched=true;paySum()}
+document.addEventListener('input',e=>{const id=e.target.id;if(id&&id.startsWith('w_')&&$('w_perr'))$('w_perr').textContent='';if(id&&id.startsWith('pp_')&&$('pp_err'))$('pp_err').textContent='';if(id&&id.startsWith('sf_'))shiftPreview();if(id==='pf_amt'){amtTouched=true;paySum()}
  if(id==='lf_part')partTouched=true;
  if(id==='lf_total'&&!partTouched){const v=+e.target.value||0;$('lf_part').value=v?r2(v/2):''}
  if(id==='lf_total'||id==='lf_part')splitLabel()});
@@ -1644,7 +1693,7 @@ document.addEventListener('change',e=>{
  if(id==='c_ring'){c.ring=el.checked;putCfg();return}
  if(el.name==='w_via'||el.name==='pp_via'){const p=el.name.slice(0,-4);$(p+'_phw').hidden=el.value!=='phone';$(p+'_emw').hidden=el.value!=='email';$(p+(el.value==='phone'?'_phone':'_email')).focus();return}
  if(id==='pp_file'&&el.files&&el.files[0]){readPhoto(el.files[0]).then(d=>{profPhoto=d;$('pp_av').innerHTML=avatarOf(d,$('pp_name').value,84);$('pp_rm').hidden=false;$('pp_lbl').textContent=t('p_photo')}).catch(()=>toast(t('bad_photo')));return}
- if(id==='w_country'){c.country=el.value;c.cat=COUNTRIES[el.value].cats[0].id;$('w_catw').innerHTML=catSelect(c.country,c.cat,'w_cat');$('w_rule').textContent=ruleText(rule());const sl=$('slides');if(sl){sl.innerHTML=slidesHTML(c.country);sl.scrollLeft=0;$('dots').innerHTML=dotsHTML(slideList(c.country).length)}$('w_ratel').textContent=t('base_rate')+' ('+country().cur+')';const w=$('w_pay');const sel=(w.querySelector('input:checked')||{}).value||'payroll';w.innerHTML=payRadios('w_pay',sel)}
+ if(id==='w_country'){c.country=el.value;syncDial('w',el.value);if($('w_job'))$('w_job').placeholder=jobPh(el.value);c.cat=COUNTRIES[el.value].cats[0].id;$('w_catw').innerHTML=catSelect(c.country,c.cat,'w_cat');$('w_rule').textContent=ruleText(rule());const sl=$('slides');if(sl){sl.innerHTML=slidesHTML(c.country);sl.scrollLeft=0;$('dots').innerHTML=dotsHTML(slideList(c.country).length)}$('w_ratel').textContent=t('base_rate')+' ('+country().cur+')';const w=$('w_pay');const sel=(w.querySelector('input:checked')||{}).value||'payroll';w.innerHTML=payRadios('w_pay',sel)}
  if(id==='c_country'){c.country=el.value;c.cat=COUNTRIES[el.value].cats[0].id;putCfg();render()}
  if(id==='c_ctype'){c.cust=Object.assign({},c.cust,{type:el.value});putCfg();render()}
  if(id==='c_ch'){c.cust=Object.assign({},c.cust,{h:Math.max(0,+el.value||0)});putCfg();render()}
@@ -1656,8 +1705,8 @@ document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,q=s=>f.querySelector(s);
  if(f.id==='fWelcome'&&previewSaved){A.backApp();return}
  if(f.id==='fWelcome'){
-  const pn=$('w_name').value.trim(),ct=readContact('w');
-  if(!pn||ct.err){$('w_perr').textContent=t(!pn?'p_err_name':ct.err);($(!pn?'w_name':ct.focus)||$('w_name')).focus();return}
+  const pn=$('w_name').value.trim(),ct=readContact('w',$('w_country').value);
+  if(!pn||ct.err){$('w_perr').textContent=!pn?t('p_err_name'):ct.err;($(!pn?'w_name':ct.focus)||$('w_name')).focus();return}
   S.prof=Object.assign(S.prof||defProf(),{name:pn},ct.v,{since:S.prof&&S.prof.since||today()});putProf();
   const c=S.cfg;c.lang=LG;c.country=$('w_country').value;c.cat=$('w_cat').value||COUNTRIES[c.country].cats[0].id;c.start=$('w_start').value;c.ob=true;
   const name=$('w_job').value.trim();
@@ -1724,9 +1773,9 @@ document.addEventListener('submit',e=>{
   closeSheet();msub='loans';render();toast(t('saved'));return;
  }
  if(f.id==='fProf'){
-  const name=$('pp_name').value.trim(),ct=readContact('pp');
+  const name=$('pp_name').value.trim(),ct=readContact('pp',S.cfg.country);
   if(!name){$('pp_err').textContent=t('p_err_name');$('pp_name').focus();return}
-  if(ct.err){$('pp_err').textContent=t(ct.err);$(ct.focus).focus();return}
+  if(ct.err){$('pp_err').textContent=ct.err;$(ct.focus).focus();return}
   S.prof=Object.assign(defProf(),S.prof||{},{name,nick:$('pp_nick').value.trim(),photo:profPhoto,uni:$('pp_uni').value.trim(),course:$('pp_course').value.trim(),city:$('pp_city').value.trim(),about:$('pp_about').value.trim()},ct.v,{since:(S.prof&&S.prof.since)||today()});
   if(ct.v.via==='email')S.prof.phone=S.prof.phone||'';
   putProf();closeSheet();render();toast(t('saved'));return;
