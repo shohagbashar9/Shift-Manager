@@ -620,5 +620,10 @@
 "don_later": "Nanti saja",
 "don_soon": "Donasi segera dibuka. Terima kasih sudah mau membantu!",
 "copyr": "© {0} Shift Manager. Hak cipta dilindungi.",
-"ov_tab": "Ringkasan"
+"ov_tab": "Ringkasan",
+"don_goal": "Target kami: {0}",
+"don_goal_p": "Membawa Shift Manager ke App Store dan Google Play, dan menjangkau lebih banyak mahasiswa yang membutuhkannya.",
+"don_g1": "untuk merilis aplikasi di App Store dan Google Play",
+"don_g2": "untuk iklan digital agar menjangkau lebih banyak mahasiswa",
+"don_g3": "untuk biaya pembayaran dan perpanjangan App Store tahun depan"
 }

@@ -620,5 +620,10 @@
 "don_later": "Agora não",
 "don_soon": "As doações abrem em breve. Obrigado por querer ajudar!",
 "copyr": "© {0} Shift Manager. Todos os direitos reservados.",
-"ov_tab": "Resumo"
+"ov_tab": "Resumo",
+"don_goal": "Nossa meta: {0}",
+"don_goal_p": "Levar o Shift Manager para a App Store e o Google Play, e alcançar mais estudantes que precisam dele.",
+"don_g1": "para publicar o app na App Store e no Google Play",
+"don_g2": "para anúncios digitais e alcançar mais estudantes",
+"don_g3": "para taxas de pagamento e a renovação da App Store do próximo ano"
 }

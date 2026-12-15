@@ -620,5 +620,10 @@
 "don_later": "Hindi muna",
 "don_soon": "Malapit nang magbukas ang donasyon. Salamat sa gustong tumulong!",
 "copyr": "© {0} Shift Manager. Nakalaan ang lahat ng karapatan.",
-"ov_tab": "Buod"
+"ov_tab": "Buod",
+"don_goal": "Ang layunin namin: {0}",
+"don_goal_p": "Para mailagay ang Shift Manager sa App Store at Google Play, at maabot ang mas maraming estudyanteng nangangailangan nito.",
+"don_g1": "para mailagay ang app sa App Store at Google Play",
+"don_g2": "para sa digital ads at maabot ang mas maraming estudyante",
+"don_g3": "para sa payment fees at renewal ng App Store sa susunod na taon"
 }

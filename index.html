@@ -57,6 +57,7 @@ input::-webkit-date-and-time-value{text-align:start}
 .lsel{width:auto;max-width:150px;min-height:40px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;flex:none}
 .thm{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.goalbox{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 6px}.goalbox>b{font-size:16px}.goalbox p{margin:6px 0 8px;font-size:14.5px;color:var(--mut)}.goalbox ul{margin:0;padding-inline-start:18px;font-size:14.5px}.goalbox li{margin:3px 0}.goalbox li b{direction:ltr;unicode-bidi:isolate}
 .thm.don{color:#e5484d;border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.08)}.thm.don svg{width:21px;height:21px}
 .donhero{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(229,72,77,.12);color:#e5484d;margin:4px 0 12px}.donhero svg{width:34px;height:34px}
 .foot.ctr{text-align:center}.foot.copy{margin-top:14px;padding-bottom:8px}
@@ -375,7 +376,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.8.2';
+const APP_VER='3.8.3';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -679,7 +680,7 @@ mf_note:'Money you lent or borrowed is not counted here. See Loans.',rec_none:'N
 ov_tab:'Overview',ov_tw:'This week',ov_lw:'Last week',ov_tm:'This month',ov_lm:'Last month',ov_l30:'Last 30 days',ov_earned:'Earned',ov_spent:'Spent',ov_left:'Left',ov_oi:'incl. {0} other money',ov_cmp:'Compare',ov_8w:'Last 8 weeks',
 ov_note:'Earned counts your shifts on the day you worked, plus other money you added. Spent includes tuition payments. Loans are not counted.',hol_saved:'{0} saved',dup_t:'Added twice?',dup_m:'{0} is already in your list. Are you adding it again on purpose, or by mistake?',dup_add:'Yes, add it again',dup_no:'No, it was a mistake',dup_not:'Not added.',
 dup_auto:'{0} ({1}) is due on {2} and would be added by itself, but this is already in your list:',dup_skip:'Skip this one',dup_t2:'Same thing twice?',dup_q:'These look like the same thing. Keep both, or delete one?',dup_keep:'Keep both',dup_del:'Delete {0}',dup_later:'Decide later',
-dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',nat:'Your nationality',nat_pick:'Choose your country',copyr:'© {0} Shift Manager. All rights reserved.',don_aria:'Donate',don_t:'Support Shift Manager',don_p:'Shift Manager was made by an international student who knows how hard it is to juggle classes, shifts and bills far from home. It is free for every student, everywhere. If it has saved you a little time, money or stress, a small coffee helps keep it free for the next student who needs it.',don_btn:'Donate with {0}',don_note:'Even {0} makes a difference. Thank you for being part of it! ☕',don_later:'Not now',don_soon:'Donations open soon. Thank you for wanting to help!',al_missed:'Missed while the app was closed (no sound): {0}',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
+dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',nat:'Your nationality',nat_pick:'Choose your country',copyr:'© {0} Shift Manager. All rights reserved.',don_aria:'Donate',don_t:'Support Shift Manager',don_p:'Shift Manager was made by an international student who knows how hard it is to juggle classes, shifts and bills far from home. It is free for every student, everywhere. If it has saved you a little time, money or stress, a small coffee helps keep it free for the next student who needs it.',don_goal:'Our goal: {0}',don_goal_p:'To bring Shift Manager to the App Store and Google Play, and to reach more students who need it.',don_g1:'to put the app on the App Store and Google Play',don_g2:'for digital ads to reach more students',don_g3:'for payment fees and next year’s App Store renewal',don_btn:'Donate with {0}',don_note:'Even {0} makes a difference. Thank you for being part of it! ☕',don_later:'Not now',don_soon:'Donations open soon. Thank you for wanting to help!',al_missed:'Missed while the app was closed (no sound): {0}',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
 closed_t:'When the app is closed',closed_p:'A phone does not let any web page ring while it is closed or locked. To be safe, also add your shifts, bills and loans to your phone calendar; your phone will then ring even when Shift Manager is closed.',
 p_t:'Profile',p_create:'Your profile',p_name:'Your name',p_name_ph:'e.g. John Doe',p_nick:'What should we call you? (optional)',p_phone:'Mobile number',p_email:'Email',p_code:'Country code',p_uni:'University or college',p_course:'Course',p_city:'City',p_about:'About me',
 p_photo:'Change photo',p_photo_add:'Add photo',p_photo_rm:'Remove photo',p_edit:'Edit profile',p_add:'Your profile',p_add_btn:'Create your profile',p_add_p:'Add your name, photo and mobile or email.',
@@ -986,7 +987,10 @@ async function readPhoto(file){const url=URL.createObjectURL(file);try{const img
 /* Donations: paste the public page link from Ko-fi (for example https://ko-fi.com/yourname) into url to switch the Donate button on.
    Money goes from the supporter, through Ko-fi, straight into the owner's own PayPal or Stripe account; the app never sees card details. */
 const DONATE={name:'Ko-fi',url:'https://ko-fi.com/shiftmanager'};
+/* current crowdfunding goal shown on the donation page (amounts in Australian dollars) */
+const GOAL={total:'A$650',parts:['A$250','A$300','A$100']};
 function donateSheet(){openSheet(`<div class="donhero">${HEART}</div><h2>${t('don_t')}</h2><p>${t('don_p')}</p>
+ ${GOAL?`<div class="goalbox"><b>🎯 ${esc(t('don_goal',GOAL.total))}</b><p>${t('don_goal_p')}</p><ul>${['don_g1','don_g2','don_g3'].map((k,i)=>`<li><b>${esc(GOAL.parts[i])}</b> ${esc(t(k))}</li>`).join('')}</ul></div>`:''}
  <div class="acts">${DONATE.url?`<a class="btn p" href="${esc(DONATE.url)}" target="_blank" rel="noopener">${esc(t('don_btn',DONATE.name))}</a>`:`<button class="btn p" type="button" data-a="donSoon">${esc(t('don_btn',DONATE.name))}</button>`}<button class="btn" type="button" data-a="close">${t('don_later')}</button></div>
  <p class="note">${esc(t('don_note',fM0(1)))}</p>`)}
 /* every country (UN members, plus Palestine, Vatican City, Kosovo, Taiwan, Hong Kong and Macao), named in the app language and sorted A to Z */

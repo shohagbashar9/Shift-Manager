@@ -620,5 +620,10 @@
 "don_later": "以后再说",
 "don_soon": "捐助功能即将开通。谢谢你愿意帮忙！",
 "copyr": "© {0} Shift Manager。保留所有权利。",
-"ov_tab": "总览"
+"ov_tab": "总览",
+"don_goal": "我们的目标：{0}",
+"don_goal_p": "让 Shift Manager 登上 App Store 和 Google Play，并帮助更多需要它的学生。",
+"don_g1": "用于上架 App Store 和 Google Play",
+"don_g2": "用于数字广告，帮助更多学生找到它",
+"don_g3": "用于支付手续费和明年的 App Store 续费"
 }
