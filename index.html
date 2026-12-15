@@ -301,6 +301,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 .brandover{z-index:2}.dots{z-index:2}
 .subnav{overflow-x:auto;scrollbar-width:none}.subnav::-webkit-scrollbar{display:none}
 .subnav button{font-size:15px;padding:0 10px;flex:1 0 auto;white-space:nowrap}
+@media (max-width:430px){.subnav button{font-size:14.5px;padding:0 5px}}
 .ovh{font-size:17px;margin:20px 0 2px}
 .ovbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .ovbig div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
@@ -376,7 +377,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.8.3';
+const APP_VER='3.8.4';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
