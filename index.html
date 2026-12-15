@@ -345,7 +345,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="dlg" id="dlg" hidden><div class="dlgbox" id="dlgBox" role="alertdialog" aria-modal="true"></div></div>
 
-<script>window.SM_WEB=true;if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>window.SM_WEB=true;if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&performance.now()<15000&&!window.__smR){window.__smR=1;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <script src="art.js?v=3.3"></script>
 <script>
 {
