@@ -608,5 +608,6 @@
 "ov_pick_l": "Chọn tuần hoặc tháng",
 "gig_pick_p": "Phổ biến ở {0}. Nếu không có ứng dụng của bạn, hãy nhập tên bên dưới.",
 "gig_del": "Giao đồ ăn & hàng tạp hóa",
-"gig_ride": "Chở khách"
+"gig_ride": "Chở khách",
+"al_missed": "Đã bỏ lỡ khi ứng dụng đóng (không có âm thanh): {0}"
 }

@@ -608,5 +608,6 @@
 "ov_pick_l": "Escolha uma semana ou um mês",
 "gig_pick_p": "Populares em {0}. Se o seu não estiver aqui, digite o nome abaixo.",
 "gig_del": "Entrega de comida e mercado",
-"gig_ride": "Corridas"
+"gig_ride": "Corridas",
+"al_missed": "Passou enquanto o app estava fechado (sem som): {0}"
 }

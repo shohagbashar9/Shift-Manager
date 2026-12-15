@@ -608,5 +608,6 @@
 "ov_pick_l": "Pilih minggu atau bulan",
 "gig_pick_p": "Populer di {0}. Kalau aplikasimu tidak ada, ketik namanya di bawah.",
 "gig_del": "Antar makanan & belanjaan",
-"gig_ride": "Ojek & taksi online"
+"gig_ride": "Ojek & taksi online",
+"al_missed": "Terlewat saat aplikasi tertutup (tanpa suara): {0}"
 }

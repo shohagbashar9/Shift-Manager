@@ -608,5 +608,6 @@
 "ov_pick_l": "Pumili ng linggo o buwan",
 "gig_pick_p": "Sikat sa {0}. Kung wala rito ang sa iyo, i-type ang pangalan sa ibaba.",
 "gig_del": "Delivery ng pagkain at grocery",
-"gig_ride": "Sakay"
+"gig_ride": "Sakay",
+"al_missed": "Lumipas habang nakasara ang app (walang tunog): {0}"
 }

@@ -371,7 +371,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.7.1';
+const APP_VER='3.7.2';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -675,7 +675,7 @@ mf_note:'Money you lent or borrowed is not counted here. See Loans.',rec_none:'N
 ov_t:'Overview',ov_tw:'This week',ov_lw:'Last week',ov_tm:'This month',ov_lm:'Last month',ov_l30:'Last 30 days',ov_earned:'Earned',ov_spent:'Spent',ov_left:'Left',ov_oi:'incl. {0} other money',ov_cmp:'Compare',ov_8w:'Last 8 weeks',
 ov_note:'Earned counts your shifts on the day you worked, plus other money you added. Spent includes tuition payments. Loans are not counted.',hol_saved:'{0} saved',dup_t:'Added twice?',dup_m:'{0} is already in your list. Are you adding it again on purpose, or by mistake?',dup_add:'Yes, add it again',dup_no:'No, it was a mistake',dup_not:'Not added.',
 dup_auto:'{0} ({1}) is due on {2} and would be added by itself, but this is already in your list:',dup_skip:'Skip this one',dup_t2:'Same thing twice?',dup_q:'These look like the same thing. Keep both, or delete one?',dup_keep:'Keep both',dup_del:'Delete {0}',dup_later:'Decide later',
-dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
+dup_rec_t:'Same regular payment twice?',dup_rec_m:'There is already a regular payment for {0}. Add another one?',al_dup:'Something may have been added twice. Tap to check.',dup_chip:'Twice?',ring:'Ring an alarm in the app',test_alarm:'Test the alarm',test_line:'This is how your alarm sounds. Turn your volume up.',al_missed:'Missed while the app was closed (no sound): {0}',alarm_now:'Alarm',stop:'Stop',snooze:'Snooze 10 min',al_shift_txt:'Shift at {0} starts at {1}',
 closed_t:'When the app is closed',closed_p:'A phone does not let any web page ring while it is closed or locked. To be safe, also add your shifts, bills and loans to your phone calendar; your phone will then ring even when Shift Manager is closed.',
 p_t:'Profile',p_create:'Your profile',p_name:'Your name',p_name_ph:'e.g. John Doe',p_nick:'What should we call you? (optional)',p_phone:'Mobile number',p_email:'Email',p_code:'Country code',p_uni:'University or college',p_course:'Course',p_city:'City',p_about:'About me',
 p_photo:'Change photo',p_photo_add:'Add photo',p_photo_rm:'Remove photo',p_edit:'Edit profile',p_add:'Your profile',p_add_btn:'Create your profile',p_add_p:'Add your name, photo and mobile or email.',
@@ -865,9 +865,9 @@ const TABS=['home','shifts','money','limit','setup'];
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 let wkRef=mon(today()),mp='w',mRef=today(),msub='ov',showAll=false,lastGrp=null,toastT=null;
 
-function toast(msg,undo){
+function toast(msg,undo,ms){
  const el=$('toast');el.innerHTML=esc(msg)+(undo?` <button type="button" data-a="undo">${t('undo')}</button>`:'');el.hidden=false;
- clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},undo?6000:2200);
+ clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},ms||(undo?6000:2200));
 }
 let askRes=null,limAsked=false;
 function ask(o){return new Promise(res=>{if(askRes)askRes('x');askRes=res;$('dlgBox').innerHTML=`<h2>${o.icon?`<i>${esc(o.icon)}</i>`:''}${esc(o.title)}</h2>${o.msg?`<p>${esc(o.msg)}</p>`:''}${(o.lines||[]).map(l=>`<p>${esc(l)}</p>`).join('')}<div class="acts">${o.btns.map(b=>`<button type="button" class="btn ${b.c||''}" data-dv="${esc(b.v)}">${esc(b.t)}</button>`).join('')}</div>`;$('dlg').hidden=false;const f=$('dlgBox').querySelector('button');if(f)f.focus()})}
@@ -999,30 +999,34 @@ function chimeURI(){const sr=22050,n=Math.floor(sr*1.9),buf=new ArrayBuffer(44+n
  for(let i=0;i<n;i++){const x=i/sr;let y=0;for(const[f,d]of CHIME){const u=x-d;if(u>=0&&u<.7)y+=(Math.sin(2*Math.PI*f*u)+.25*Math.sin(4*Math.PI*f*u))*Math.min(1,u/.008)*Math.exp(-u*6)}v.setInt16(44+i*2,Math.round(Math.tanh(y*1.1)*.92*32767),true)}
  const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return'data:audio/wav;base64,'+btoa(s)}
 function ringPrep(){if(ringEl)return ringEl;try{const a=new Audio();a.preload='auto';a.loop=true;a.setAttribute('playsinline','');a.src=chimeURI();ringEl=a}catch(e){ringEl=null}return ringEl}
-function audioUnlock(){
- try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
- const el=ringPrep();
- if(el&&!ringOk&&!ringing){el.muted=true;try{const p=el.play();if(p&&p.then)p.then(()=>{ringOk=true;if(!ringing){el.pause();try{el.currentTime=0}catch(e){}}el.muted=false}).catch(()=>{el.muted=false})}catch(e){el.muted=false}}
- try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}
-}
+/* Silent unlock: on the first tap the alarm sound is only loaded, never played, so the phone can ring it later
+   at the alarm time. Nothing plays and the phone's audio (music, calls) is left alone until an alarm really rings. */
+function audioUnlock(){if(ringOk||ringing)return;const el=ringPrep();if(!el)return;try{el.load();ringOk=true}catch(e){}}
+function audioMode(on){try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch(e){}}
 function chime(){if(!actx)return;try{const t0=actx.currentTime;CHIME.forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.6,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.42);o.connect(g);g.connect(actx.destination);o.start(t0+d);o.stop(t0+d+.45)})}catch(e){}}
-function beepLoop(){if(ringT)return;let n=0;chime();ringT=setInterval(()=>{if(++n>30||!ringing){ringStop();return}chime()},2000)}
-function ringStart(){ringStop();ringing=true;audioUnlock();const el=ringPrep();
+function beepLoop(){if(ringT)return;try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(C)actx=new C()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}let n=0;chime();ringT=setInterval(()=>{if(++n>30||!ringing){ringStop();return}chime()},2000)}
+function ringStart(){ringStop();ringing=true;audioMode(true);const el=ringPrep();
  if(el){el.muted=false;try{el.currentTime=0}catch(e){}try{const p=el.play();if(p&&p.catch)p.catch(()=>{if(ringing)beepLoop()})}catch(e){beepLoop()}}else beepLoop();
  try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch(e){}
  ringEnd=setTimeout(ringStop,60000)}
-function ringStop(){ringing=false;if(ringEl){try{ringEl.pause();ringEl.currentTime=0}catch(e){}}if(ringT){clearInterval(ringT);ringT=null}if(ringEnd){clearTimeout(ringEnd);ringEnd=null}}
+function ringStop(){const was=ringing||ringT;ringing=false;if(ringEl&&!ringEl.paused){try{ringEl.pause();ringEl.currentTime=0}catch(e){}}if(ringT){clearInterval(ringT);ringT=null}if(ringEnd){clearTimeout(ringEnd);ringEnd=null}
+ if(actx&&actx.state==='running'){try{actx.suspend()}catch(e){}}if(was)audioMode(false)}
 const atMs=(d,hm)=>{const a=d.split('-').map(Number),b=hm.split(':').map(Number);return new Date(a[0],a[1]-1,a[2],b[0],b[1]).getTime()};
 function alarmList(){const td=today(),lead=+S.cfg.lead||60,out=[];
  for(const s of S.shifts){if(!s.start||s.date<add(td,-1)||s.date>add(td,1))continue;const j=jobOf(s.job)||{name:'?'};out.push({at:atMs(s.date,s.start)-lead*6e4,key:'s|'+s.id+'|'+s.date+s.start+'|'+lead,text:t('al_shift_txt',j.name,fT(s.start)),sub:remWhen(s.date,td)})}
  for(const x of reminders(td,1,null)){if(x.k==='shift')continue;const k=(x.k==='bill'?x.r.id:x.p.name)+'|'+x.d;out.push({at:atMs(add(x.d,-1),'18:00'),key:'b|'+k+'|e',text:remText(x),sub:t('tomorrow_l')});out.push({at:atMs(x.d,'09:00'),key:'b|'+k+'|m',text:remText(x),sub:t('today_l')})}
  return out}
+/* An alarm rings only at its own time (up to 2 minutes late, as the app checks every 15 seconds).
+   If the app was closed at that time, the alarm is not rung later: a quiet note shows instead, with no sound. */
+const RING_LATE=2*6e4;
 function checkAlarms(){
- if(!S.cfg.ob||previewSaved||S.cfg.ring===false)return;const now=Date.now(),fired=new Set(S.cfg.fired||[]);
- const due=alarmList().filter(a=>a.at<=now&&now-a.at<45*6e4&&!fired.has(a.key));
- const sz=snoozes.filter(z=>z.at<=now);snoozes=snoozes.filter(z=>z.at>now);
+ if(!S.cfg.ob||previewSaved||S.cfg.ring===false||ringing)return;const now=Date.now(),fired=new Set(S.cfg.fired||[]);
+ const open=alarmList().filter(a=>a.at<=now&&now-a.at<12*36e5&&!fired.has(a.key));
+ const due=open.filter(a=>now-a.at<=RING_LATE),missed=open.filter(a=>now-a.at>RING_LATE);
+ const sz=snoozes.filter(z=>z.at<=now&&now-z.at<=RING_LATE);snoozes=snoozes.filter(z=>z.at>now);
+ if(open.length){S.cfg.fired=[...fired].concat(open.map(a=>a.key)).slice(-80);putCfg()}
+ if(missed.length&&!due.length&&!sz.length){const m=missed[missed.length-1];toast(t('al_missed',(m.sub?m.sub+': ':'')+m.text),false,7000)}
  const all=due.concat(sz);if(!all.length)return;
- if(due.length){S.cfg.fired=[...fired].concat(due.map(a=>a.key)).slice(-80);putCfg()}
  ringStart();
  ask({icon:'⏰',title:t('alarm_now'),lines:all.map(a=>a.sub?a.sub+': '+a.text:a.text),btns:[{v:'stop',t:t('stop'),c:'p'},{v:'snooze',t:t('snooze')}]}).then(v=>{ringStop();if(v==='snooze')for(const a of all)snoozes.push({at:Date.now()+10*6e4,text:a.text,sub:a.sub})});
 }
@@ -1762,7 +1766,7 @@ const A={
  soon:()=>toast(t('soon')),
  install:async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;render()},
  instHide:()=>{S.cfg.instHide=true;if(S.cfg.ob)putCfg();else saveLocal();render()},
- testAlarm:()=>{audioUnlock();ringStart();ask({icon:'⏰',title:t('alarm_now'),lines:[t('test_line')],btns:[{v:'stop',t:t('stop'),c:'p'}]}).then(()=>ringStop())},
+ testAlarm:()=>{ringStart();ask({icon:'⏰',title:t('alarm_now'),lines:[t('test_line')],btns:[{v:'stop',t:t('stop'),c:'p'}]}).then(()=>ringStop())},
  addRec:()=>openSheet(recForm({id:uid('r'),cat:'bills',name:'',amt:'',per:'m',due:'',auto:true,remind:true},true)),
  editRec:b=>{const r=(S.recs||[]).find(x=>x.id===b.dataset.id);if(r)openSheet(recForm(Object.assign({},r),false))},
  delRec:b=>{if(!armed(b))return;lastGrp=uid('g');trash('rec',$('fRec').dataset.id,lastGrp);closeSheet();render();toast(t('deleted'),true)},
