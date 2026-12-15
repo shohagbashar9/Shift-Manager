@@ -146,7 +146,7 @@
 "jobs": "Pekerjaan",
 "add_job": "Tambah pekerjaan",
 "edit_job": "Ubah pekerjaan",
-"gig": "Kurir atau ojek online (Uber, DoorDash): saya isi sendiri pendapatan tiap shift",
+"gig": "Kurir atau ojek online ({0}): saya isi sendiri pendapatan tiap shift",
 "rates": "Upah per jam",
 "r_base": "Hari biasa",
 "r_sat": "Sabtu",
@@ -605,5 +605,8 @@
 "ov_none_in": "Tidak ada pendapatan di periode ini.",
 "ov_none_out": "Tidak ada pengeluaran di periode ini.",
 "ov_tap": "Ketuk baris minggu atau bulan untuk melihatnya lengkap di atas.",
-"ov_pick_l": "Pilih minggu atau bulan"
+"ov_pick_l": "Pilih minggu atau bulan",
+"gig_pick_p": "Populer di {0}. Kalau aplikasimu tidak ada, ketik namanya di bawah.",
+"gig_del": "Antar makanan & belanjaan",
+"gig_ride": "Ojek & taksi online"
 }

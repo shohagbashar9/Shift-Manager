@@ -146,7 +146,7 @@
 "jobs": "Công việc",
 "add_job": "Thêm công việc",
 "edit_job": "Sửa công việc",
-"gig": "Giao hàng hoặc chở khách (Uber, DoorDash): tôi tự nhập thu nhập mỗi ca",
+"gig": "Giao hàng hoặc chở khách ({0}): tôi tự nhập thu nhập mỗi ca",
 "rates": "Lương theo giờ",
 "r_base": "Ngày thường",
 "r_sat": "Thứ Bảy",
@@ -605,5 +605,8 @@
 "ov_none_in": "Không có thu nhập trong khoảng này.",
 "ov_none_out": "Không có chi tiêu trong khoảng này.",
 "ov_tap": "Bấm vào dòng của một tuần hoặc tháng để xem đầy đủ ở trên.",
-"ov_pick_l": "Chọn tuần hoặc tháng"
+"ov_pick_l": "Chọn tuần hoặc tháng",
+"gig_pick_p": "Phổ biến ở {0}. Nếu không có ứng dụng của bạn, hãy nhập tên bên dưới.",
+"gig_del": "Giao đồ ăn & hàng tạp hóa",
+"gig_ride": "Chở khách"
 }

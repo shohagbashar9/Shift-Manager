@@ -371,7 +371,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.7';
+const APP_VER='3.7.1';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -604,7 +604,7 @@ r_days:'{0} full days or {1} half days per calendar year. A day of up to 4 hours
 r_none:'No work-hour limit for this visa type.',r_nb:' No work before your course starts.',r_cust:'Your own limit.',
 s_visa:'Visa and course',course_end:'Course end date (optional)',breaks:'Course breaks',breaks_p:'Add your semester breaks. Most countries have no limit during breaks.',
 from:'From',to:'To',add:'Add',cust_type:'Limit per',per_week:'Week',per_fn:'Fortnight (14 days)',cust_h:'Hours',
-jobs:'Jobs',add_job:'Add job',edit_job:'Edit job',gig:'Delivery or rideshare (Uber, DoorDash): I enter my earnings per shift',
+jobs:'Jobs',add_job:'Add job',edit_job:'Edit job',gig:'Delivery or rideshare ({0}): I enter my earnings per shift',
 rates:'Pay rate per hour',r_base:'Weekday',r_sat:'Saturday',r_sun:'Sunday',r_ph:'Public holiday',rates_p:'Leave a box empty to use the weekday rate.',
 split:'Overnight shifts are paid',split_s:'All at the rate of the day the shift starts',split_m:'Split at midnight, each day at its own rate',
 campus:'On-campus job (not counted in the off-campus limit)',color:'Colour',del_job:'Delete job and its {0} shifts',no_jobs:'No jobs yet.',per_shift:'earnings per shift',
@@ -635,7 +635,7 @@ history:'History and deleted items',hist_p:'Nothing is ever lost. Deleted items 
 deleted_items:'Deleted items',no_deleted:'No deleted items.',activity:'Recent activity',no_activity:'No activity yet.',
 ev_add:'Added',ev_edit:'Edited',ev_del:'Deleted',k_shift:'Shift',k_pay:'Payment',k_job:'Job',k_class:'Class',k_exp:'Money entry',k_goal:'Goal',
 version:'Version {0}',whats_new:'New: live countdowns for your running and next shift, an online timer for delivery and ride apps, cash hours inside a shift, any week or month in Money, and a stronger alarm sound.',
-run_t:'Running shift',run_none:'No shift running right now.',time_left:'Time left',ends_at:'ends {0}',so_far:'earned so far {0}',up_t:'Upcoming shift',up_none:'No shifts in the next 7 days. Add your shifts for the week and the next one shows here.',starts_in:'Starts in',later_t:'After that',in_x:'in {0}',dur_dh:'{0} d {1} h',dur_hm:'{0} h {1} min',dur_m:'{0} min',cd_h:'hours',cd_m:'min',cd_s:'sec',gig_t:'Delivery & rideshare',gig_p:'Going online on a delivery or ride app? Start the timer when you go online and stop it when you finish. The time is added to your {0} hours.',gig_on:'Online · {0}',gig_for:'Online for',gig_since:'Since {0}',gig_counts:'counts as {0} work',gig_start:'Go online · {0}',gig_stop:'Go offline',gig_other:'+ Another app',gig_pick:'Which app?',gig_own:'Other app',gig_done_t:'You are offline',gig_done_p:'Online for {0} on {1}.',gig_earn:'How much did you earn? ({0})',gig_earn_p:'This is added to your earnings.',gig_later:'Add earnings later',gig_keep:'Stay online',gig_amt_req:'Enter how much you earned, or tap “Add earnings later”.',gig_short:'Online for less than a minute, so nothing was saved.',gig_long:'The timer ran for more than 12 hours. Check the start and end times.',gig_saved:'Saved: {0} added to your hours.',split_chk:'Part of this shift was paid in cash',split_h:'Hours paid in cash',split_err:'Cash hours can’t be more than the shift ({0}).',split_note:'Cash hours still count in the limit meter: visa rules count every hour you work, however you are paid.',split_chip:'cash {0}',cash_split_in:'{0} of it is part of a shift and counts in the meter',cash_vis:'Visa rules count every hour you work, cash hours too.',ov_from:'Where it came from',ov_to:'Where it went',ov_none_in:'No earnings in this period.',ov_none_out:'No spending in this period.',ov_tap:'Tap a week or month row to see it in full above.',ov_pick_l:'Choose a week or month',
+run_t:'Running shift',run_none:'No shift running right now.',time_left:'Time left',ends_at:'ends {0}',so_far:'earned so far {0}',up_t:'Upcoming shift',up_none:'No shifts in the next 7 days. Add your shifts for the week and the next one shows here.',starts_in:'Starts in',later_t:'After that',in_x:'in {0}',dur_dh:'{0} d {1} h',dur_hm:'{0} h {1} min',dur_m:'{0} min',cd_h:'hours',cd_m:'min',cd_s:'sec',gig_t:'Delivery & rideshare',gig_p:'Going online on a delivery or ride app? Start the timer when you go online and stop it when you finish. The time is added to your {0} hours.',gig_on:'Online · {0}',gig_for:'Online for',gig_since:'Since {0}',gig_counts:'counts as {0} work',gig_start:'Go online · {0}',gig_stop:'Go offline',gig_other:'+ Another app',gig_pick:'Which app?',gig_pick_p:'Popular in {0}. If yours is not here, type its name below.',gig_del:'Food and grocery delivery',gig_ride:'Rides',gig_own:'Other app',gig_done_t:'You are offline',gig_done_p:'Online for {0} on {1}.',gig_earn:'How much did you earn? ({0})',gig_earn_p:'This is added to your earnings.',gig_later:'Add earnings later',gig_keep:'Stay online',gig_amt_req:'Enter how much you earned, or tap “Add earnings later”.',gig_short:'Online for less than a minute, so nothing was saved.',gig_long:'The timer ran for more than 12 hours. Check the start and end times.',gig_saved:'Saved: {0} added to your hours.',split_chk:'Part of this shift was paid in cash',split_h:'Hours paid in cash',split_err:'Cash hours can’t be more than the shift ({0}).',split_note:'Cash hours still count in the limit meter: visa rules count every hour you work, however you are paid.',split_chip:'cash {0}',cash_split_in:'{0} of it is part of a shift and counts in the meter',cash_vis:'Visa rules count every hour you work, cash hours too.',ov_from:'Where it came from',ov_to:'Where it went',ov_none_in:'No earnings in this period.',ov_none_out:'No spending in this period.',ov_tap:'Tap a week or month row to see it in full above.',ov_pick_l:'Choose a week or month',
 c_AU_std:'Student: Bachelor, Masters (coursework), Diploma, VET or English',c_AU_res:'Student: Masters by research or PhD',c_AU_dep:'Family member of a student (not Masters or PhD)',c_AU_depm:'Family member of a Masters or PhD student',c_AU_tr:'Graduate visa 485 (TR)',c_AU_pr:'PR or citizen',c_AU_whv:'Working holiday (417 or 462)',
 c_UK_deg:'Student: degree level (Bachelor, Masters, PhD)',c_UK_below:'Student: below degree level (foundation, pre-sessional)',c_UK_grad:'Graduate route',c_UK_ilr:'ILR or citizen',
 c_CA_sp:'Study permit (off-campus work)',c_CA_pgwp:'Post-graduation work permit',c_CA_pr:'PR or citizen',
@@ -1098,9 +1098,22 @@ function upBlock(){
  return h;
 }
 /* delivery and rideshare: an online timer that becomes a shift for a gig job (counted with ABN / contract work) */
-const GIG_APPS={AU:['Uber Eats','DoorDash','Uber','Menulog','DiDi'],UK:['Uber Eats','Deliveroo','Just Eat','Uber'],CA:['Uber Eats','DoorDash','SkipTheDishes','Uber'],NZ:['Uber Eats','DoorDash','Uber','DiDi'],IE:['Deliveroo','Just Eat','Uber Eats'],DE:['Wolt','Lieferando','Uber Eats','Uber'],OT:['Uber Eats','Uber','DoorDash']};
-const gigApps=()=>GIG_APPS[S.cfg.country]||GIG_APPS.OT;
-const gigShown=()=>S.cfg.country!=='US'||S.jobs.some(j=>j.gig);
+/* popular apps per country, most used first (checked Dec 2026: Menulog closed in AU in Nov 2025 and in NZ in 2024; Ola left AU and NZ in 2024).
+   d = food and grocery delivery, r = rides. In Ireland and Germany ride apps mostly need a taxi or hire-car licence. */
+const GIG_APPS={
+ AU:{d:['Uber Eats','DoorDash'],r:['Uber','DiDi']},
+ UK:{d:['Just Eat','Deliveroo','Uber Eats'],r:['Uber','Bolt']},
+ CA:{d:['DoorDash','Uber Eats','SkipTheDishes','Instacart'],r:['Uber','Lyft']},
+ NZ:{d:['Uber Eats','DoorDash','Delivereasy'],r:['Uber','DiDi']},
+ IE:{d:['Just Eat','Deliveroo','Uber Eats'],r:['FreeNow','Uber','Bolt']},
+ US:{d:['DoorDash','Uber Eats','Instacart','Grubhub'],r:['Uber','Lyft']},
+ DE:{d:['Lieferando','Wolt','Uber Eats'],r:['Uber','Bolt','FreeNow']},
+ OT:{d:['Uber Eats','DoorDash'],r:['Uber','Bolt']}};
+const gigSet=()=>GIG_APPS[S.cfg.country]||GIG_APPS.OT;
+const gigTop=()=>{const g=gigSet();return g.d.slice(0,2).concat(g.r.slice(0,2))};
+const gigEx=()=>{const g=gigSet(),d=g.d.slice(0,2),r=g.r.find(x=>!d.some(y=>y.startsWith(x)));return d.concat(r?[r]:[]).join(', ')};
+/* F-1 students in the US may not do off-campus gig work, so the card stays hidden for them unless they already track a gig job */
+const gigShown=()=>!(S.cfg.country==='US'&&cat().id==='f1')||S.jobs.some(j=>j.gig);
 function gigBlock(){
  const c=S.cfg,run=c.run&&jobOf(c.run.job);
  if(!run&&!gigShown())return'';
@@ -1108,12 +1121,13 @@ function gigBlock(){
  if(run){const d=new Date(c.run.t);return h+`<div class="cdc gig on"><span class="cdt"><span class="live"></span><b>${esc(t('gig_on',run.name))}</b></span><span class="lab2">${t('gig_for')}</span>${cdBox(c.run.t,true)}<small>${esc(t('gig_since',fT(pad(d.getHours())+':'+pad(d.getMinutes()))))} · ${esc(t('gig_counts',plab('contract')))}</small><div class="acts"><button class="btn p" type="button" data-a="stopRun">${t('gig_stop')}</button></div></div>`}
  const gigs=S.jobs.filter(j=>j.gig);
  h+=`<p class="note" style="margin-top:0">${esc(t('gig_p',plab('contract')))}</p><div class="gigs">`;
- h+=gigs.length?gigs.map(j=>`<button class="btn" type="button" data-a="startRun" data-id="${esc(j.id)}"><span class="dot" style="background:${jc(j)}"></span>${esc(t('gig_start',j.name))}</button>`).join(''):gigApps().slice(0,4).map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(t('gig_start',n))}</button>`).join('');
+ h+=gigs.length?gigs.map(j=>`<button class="btn" type="button" data-a="startRun" data-id="${esc(j.id)}"><span class="dot" style="background:${jc(j)}"></span>${esc(t('gig_start',j.name))}</button>`).join(''):gigTop().map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(t('gig_start',n))}</button>`).join('');
  return h+'</div>';
 }
 function gigMake(name){name=String(name||'').trim().slice(0,40);if(!name)return null;const ex=S.jobs.find(j=>j.gig&&j.name.toLowerCase()===name.toLowerCase());if(ex)return ex;const j={id:uid('j'),name,pay:'contract',gig:true,campus:false,rates:{base:'',sat:'',sun:'',ph:''},split:'start',color:S.jobs.length%JC.length,cycle:'w',anchor:mon(today())};put('job',j);return j}
-function gigPickSheet(){const have=new Set(S.jobs.filter(j=>j.gig).map(j=>j.name.toLowerCase()));
- openSheet(`<h2>${t('gig_pick')}</h2><div class="gigs">${gigApps().filter(n=>!have.has(n.toLowerCase())).map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+function gigPickSheet(){const have=new Set(S.jobs.filter(j=>j.gig).map(j=>j.name.toLowerCase())),g=gigSet();
+ const grp=(lab,list)=>{const l=list.filter(n=>!have.has(n.toLowerCase()));return l.length?`<p class="lab3">${lab}</p><div class="gigs" style="margin-top:6px">${l.map(n=>`<button class="btn" type="button" data-a="gigNew" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''};
+ openSheet(`<h2>${t('gig_pick')}</h2><p class="note" style="margin-top:-6px">${esc(t('gig_pick_p',cName(S.cfg.country)))}</p>${grp(t('gig_del'),g.d)}${grp(t('gig_ride'),g.r)}
  <div class="addrow" style="margin-top:12px"><label class="f"><span>${t('gig_own')}</span><input type="text" id="gig_name" maxlength="40"></label><button class="btn" type="button" data-a="gigNewOwn" style="margin-bottom:14px">${t('add')}</button></div>
  <div class="acts"><button class="btn" type="button" data-a="close">${t('cancel')}</button></div>`)}
 function gigStopSheet(){const r=S.cfg.run;if(!r)return;const j=jobOf(r.job)||{name:'?'},a=new Date(r.t),z=new Date();
@@ -1538,7 +1552,7 @@ function jobForm(j,isNew){
  return`<h2>${t(isNew?'add_job':'edit_job')}</h2><form id="fJob" data-id="${esc(j.id)}" novalidate>
  <label class="f"><span>${t('job_name')}</span><input type="text" id="jf_name" maxlength="60" value="${esc(j.name||'')}" placeholder="${esc(jobPh(S.cfg.country))}"></label>
  <div class="f"><span>${t('pay_type')}</span><div class="seg3">${payRadios('jf_pay',j.pay||'payroll')}</div></div>
- <label class="chk"><input type="checkbox" id="jf_gig"${j.gig?' checked':''}> ${t('gig')}</label>
+ <label class="chk"><input type="checkbox" id="jf_gig"${j.gig?' checked':''}> ${esc(t('gig',gigEx()))}</label>
  <div id="jf_rates"${j.gig?' hidden':''}><div class="f"><span>${t('rates')} (${esc(country().cur)})</span></div>
  <div class="two"><label class="f"><span>${t('r_base')}</span>${num('jf_base',r.base)}</label><label class="f"><span>${t('r_sat')}</span>${num('jf_sat',r.sat)}</label><label class="f"><span>${t('r_sun')}</span>${num('jf_sun',r.sun)}</label><label class="f"><span>${t('r_ph')}</span>${num('jf_ph',r.ph)}</label></div>
  <p class="note" style="margin-top:0">${t('rates_p')}</p>

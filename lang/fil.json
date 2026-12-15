@@ -146,7 +146,7 @@
 "jobs": "Mga trabaho",
 "add_job": "Magdagdag ng trabaho",
 "edit_job": "I-edit ang trabaho",
-"gig": "Delivery o rideshare (Uber, DoorDash): ako ang maglalagay ng kita kada shift",
+"gig": "Delivery o rideshare ({0}): ako ang maglalagay ng kita kada shift",
 "rates": "Bayad kada oras",
 "r_base": "Karaniwang araw",
 "r_sat": "Sabado",
@@ -605,5 +605,8 @@
 "ov_none_in": "Walang kinita sa panahong ito.",
 "ov_none_out": "Walang gastos sa panahong ito.",
 "ov_tap": "I-tap ang row ng isang linggo o buwan para makita ito nang buo sa itaas.",
-"ov_pick_l": "Pumili ng linggo o buwan"
+"ov_pick_l": "Pumili ng linggo o buwan",
+"gig_pick_p": "Sikat sa {0}. Kung wala rito ang sa iyo, i-type ang pangalan sa ibaba.",
+"gig_del": "Delivery ng pagkain at grocery",
+"gig_ride": "Sakay"
 }

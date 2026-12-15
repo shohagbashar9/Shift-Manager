@@ -146,7 +146,7 @@
 "jobs": "Trabalhos",
 "add_job": "Adicionar trabalho",
 "edit_job": "Editar trabalho",
-"gig": "Entregas ou corridas (Uber, DoorDash): eu informo os ganhos de cada turno",
+"gig": "Entregas ou corridas ({0}): eu informo os ganhos de cada turno",
 "rates": "Valor por hora",
 "r_base": "Dia útil",
 "r_sat": "Sábado",
@@ -605,5 +605,8 @@
 "ov_none_in": "Nenhum ganho neste período.",
 "ov_none_out": "Nenhum gasto neste período.",
 "ov_tap": "Toque na linha de uma semana ou mês para ver tudo acima.",
-"ov_pick_l": "Escolha uma semana ou um mês"
+"ov_pick_l": "Escolha uma semana ou um mês",
+"gig_pick_p": "Populares em {0}. Se o seu não estiver aqui, digite o nome abaixo.",
+"gig_del": "Entrega de comida e mercado",
+"gig_ride": "Corridas"
 }

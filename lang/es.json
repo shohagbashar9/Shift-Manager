@@ -146,7 +146,7 @@
 "jobs": "Trabajos",
 "add_job": "Añadir trabajo",
 "edit_job": "Editar trabajo",
-"gig": "Reparto o viajes (Uber, DoorDash): anoto yo las ganancias de cada turno",
+"gig": "Reparto o viajes ({0}): anoto yo las ganancias de cada turno",
 "rates": "Pago por hora",
 "r_base": "Día laborable",
 "r_sat": "Sábado",
@@ -605,5 +605,8 @@
 "ov_none_in": "No hay ingresos en este periodo.",
 "ov_none_out": "No hay gastos en este periodo.",
 "ov_tap": "Toca la fila de una semana o un mes para verla completa arriba.",
-"ov_pick_l": "Elige una semana o un mes"
+"ov_pick_l": "Elige una semana o un mes",
+"gig_pick_p": "Populares en {0}. Si la tuya no está, escribe su nombre abajo.",
+"gig_del": "Reparto de comida y compras",
+"gig_ride": "Viajes"
 }
