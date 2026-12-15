@@ -374,7 +374,7 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-weight
 <script src="art.js?v=3.3"></script>
 <script>
 {
-const APP_VER='3.8';
+const APP_VER='3.8.1';
 /*CALC-START*/
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -984,7 +984,7 @@ function profForm(){const p=S.prof||defProf();profPhoto=p.photo||'';
 async function readPhoto(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const Z=192,c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d'),m=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-m)/2,(img.naturalHeight-m)/2,m,m,0,0,Z,Z);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(url)}}
 /* Donations: paste the public page link from Ko-fi (for example https://ko-fi.com/yourname) into url to switch the Donate button on.
    Money goes from the supporter, through Ko-fi, straight into the owner's own PayPal or Stripe account; the app never sees card details. */
-const DONATE={name:'Ko-fi',url:''};
+const DONATE={name:'Ko-fi',url:'https://ko-fi.com/shiftmanager'};
 function donateSheet(){openSheet(`<div class="donhero">${HEART}</div><h2>${t('don_t')}</h2><p>${t('don_p')}</p>
  <div class="acts">${DONATE.url?`<a class="btn p" href="${esc(DONATE.url)}" target="_blank" rel="noopener">${esc(t('don_btn',DONATE.name))}</a>`:`<button class="btn p" type="button" data-a="donSoon">${esc(t('don_btn',DONATE.name))}</button>`}<button class="btn" type="button" data-a="close">${t('don_later')}</button></div>
  <p class="note">${esc(t('don_note',DONATE.name))}</p>`)}
